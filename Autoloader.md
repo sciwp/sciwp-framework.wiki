@@ -1,20 +1,18 @@
-The Autoloader is responsible for automatically including the referenced classes or files. This component is used by both the the plugins created with the framework and the framework itself, also allowing the use of namescapes.
-
-Este componente permite incluir automáticamente aquellas clases referenciadas tanto en los plugins creados como en el código del framework. El autoloader también posibilita el uso de espacios de nombres sin colisiones, guaranteeing a different root namespace for each plugin.
+The Autoloader is responsible for automatically including the referenced classes or files. This component is used by both the the plugins created with the framework and the framework itself, also allowing the use of namescapes.i
 
 ## How the Autoloader works
 
 By using the autoloader, only the referenced files are loaded into the scripts, improving the performance, reducing the server load and allowing to code in a more dynamic way.
 
-When you add a plugin to Wormvc, the framework will search in the wormvc config file or in the main plugin file for the plugin namespace and for the folder where the code is placed. All references to a class using the root plugin namespace will be processed by the Autoloader.
+When you add a plugin to Wormvc, the framework will search in the framework config file or in the main plugin file for the plugin namespace and for the folder where the code is placed. All references to a class using the root plugin namespace will be processed by the Autoloader.
 
 ### The plugin namespace
 
-The use of a root namespace is mandatory, preventing the bad practice of avoiding using namespaces in something which can have lots of function or class names namescollisions like the WordPress Plugins.
+The use of a root namespace is mandatory, preventing the bad practice of not using namespaces in something which can have lots of function or class names namescollisions like the WordPress Plugins.
 
 The autoloader will obtain the plugin namespace based on these priorities:
 
-1. First, Wormvc will search for the namespace in the plugin plugin/config.php file, under the namespace option.
+1. First, Wormvc will search for the namespace in the plugin `plugin/config.php` file, under the namespace option.
 2. Then it will search forthe namespace that the plugin/main.php file is using.
 3. If no namespace was found, the namespace will default to the plugin folder name.
 
@@ -22,16 +20,35 @@ Don't worry about the wormvc files when you update the namespace. The framework 
 
 ### The plugin folder structure
 
-The better organize the code,
+The better organize the code, the plugin code must be placed in the main plugin folder, which is `plugin/app` by default. It's also possible to organize the code in modules by using the plugin modules folder, which is `plugin/modules` by default.
 
-### Class name convention
+Wormvc will not search for files in other folder unless you manually configure the routes to the files or folders matching the namespaces in the `plugin/config.php` file.
+
+### Folder structure convention
+
+For the autoloader to work properly, the folder structure should match the namespace structure, as in many other other frameworks.
+
+For example, the class `MyPlugin\App\Models\House` will match the file `MyPlugin/App/Models/House.php`.
+
+In case the class is into a module in the plugin modules folder, the class `MyPlugin\MyModule\Models\House` should match the file `MyPlugin/MyModule/Models/House.php`. As yopu can see, the `modules` folder names is skipped.
+
+### File names convention
+
+The class name must always match the file names. So for example, the file name for the class House should be House.php. However, the extension .class.php will also be allowed.
 
 ### Reflexive autoloading
 
+This is a unique feature of this framework which allowes to place any class file into any folder by just defining the class name and the full namespace structure in the file class name.
+
+For example, the file House.Models.App.class will match the class \App\Models\House and can be placed into any folder. The framework will search for the file in all folders until is found, but just in the first run, as the folder will be saved in the autoloading cache if the cache is enabled.
+
 ### Autoloader caching
+
+The autoloader cache will keep a record of all the classes and the files matching them in a file. This is useful when loading files in a reflexive way.
 
 ### Autoloading routes
 
+It's also possible to define autoloading routes in the  plugin/config.php file as pairs of class names or namespace structures and files or folders.
 
 ## How to configure the Autoloader
 
@@ -44,10 +61,13 @@ You can configure the autoloader using the configuration array in the plugin/con
 * autoloader['cache'] <boolean>: Enable sor disables the reflexive autoloading. It's recommended to keep this option to true for a better performance if the reflexive autoloading is enabled.
 * autoloader['reflexive'] <boolean>: Enables or disables the reflexive autoloading.
 
+### How to con figure manual routes
 
-### Manual autoloading routes
+You can configure autoloading routes manually by using the autoload array in the `plugin/config.php` file. Both the folder names adn the file names are relative to the plugin folder.
 
-    'autoload' => [
-        'Conf\Test' => 'app/aSdasdsa/Test',
-    ],
+`autoload [`
+    `'Manual\Test' => 'app/aSdasdsa/Test',`
+    `'Hey\You' => 'app/aSdasdsa/Test',`
+`]`
 
+### How to add libraries
