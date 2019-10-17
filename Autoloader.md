@@ -1,6 +1,6 @@
 The Autoloader is responsible for automatically including the referenced classes or files. This component is used by both the the plugins created with the framework and the framework itself, also allowing the use of namescapes.i
 
-# How the Autoloader works
+## How the Autoloader works
 
 By using the autoloader, only the referenced files are loaded into the scripts, improving the performance, reducing the server load and allowing to code in a more dynamic way.
 
