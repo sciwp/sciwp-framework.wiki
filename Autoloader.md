@@ -1,6 +1,6 @@
 The Autoloader is responsible for automatically including the referenced classes or files. This component is used by both the the plugins created with the framework and the framework itself, also allowing the use of namescapes.i
 
-## How the Autoloader works
+# How the Autoloader works
 
 By using the autoloader, only the referenced files are loaded into the scripts, improving the performance, reducing the server load and allowing to code in a more dynamic way.
 
@@ -61,7 +61,7 @@ You can configure the autoloader using the configuration array in the plugin/con
 * autoloader['cache'] <boolean>: Enable sor disables the reflexive autoloading. It's recommended to keep this option to true for a better performance if the reflexive autoloading is enabled.
 * autoloader['reflexive'] <boolean>: Enables or disables the reflexive autoloading.
 
-### How to con figure manual routes
+### How to add routes to the autoloader
 
 You can configure autoloading routes manually by using the autoload array in the `plugin/config.php` file. Both the folder names adn the file names are relative to the plugin folder.
 
@@ -74,7 +74,7 @@ In the example above, the route `Manual\Test` will match the `plugin/app/Some/Ho
 
 You can specify any folder in the plugin, so in this case you are not limited to the main or the modules folder.
 
-### How to add libraries
+### How to add libraries to the autoloader
 
 It's possible to include libraries which use their own namespaces. To add libraries to the autoloader you can use the libraries option in the`plugin/config.php` file
 
