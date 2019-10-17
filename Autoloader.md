@@ -65,9 +65,24 @@ You can configure the autoloader using the configuration array in the plugin/con
 
 You can configure autoloading routes manually by using the autoload array in the `plugin/config.php` file. Both the folder names adn the file names are relative to the plugin folder.
 
-`autoload [`
-    `'Manual\Test' => 'app/aSdasdsa/Test',`
-    `'Hey\You' => 'app/aSdasdsa/Test',`
-`]`
+`autoload [
+  'Manual\Test' => 'app/some/test',
+  'Hey\You' => 'app/some/folder',
+]`
+
+In the example above, the route `Manual\Test` will match the `plugin/app/Some/House.php` class file. In the next example, the `Hey/You` route will match the `plugin/app/Some/Folder` directory, redirecting all requests to classe using the `Hey/You` namespace to the `plugin/app/Some/Folder` directory, overwriting the default folder structure.
+
+You can specify any folder in the plugin, so in this case you are not limited to the main or the modules folder.
 
 ### How to add libraries
+
+It's possible to include libraries which use their own namespaces. To add libraries to the autoloader you can use the libraries option in the`plugin/config.php` file
+
+`autoload [
+  'great\script' => 'app/libraries/script'
+  'great\library' => 'app/libraries/greatlibrary',
+]`
+
+In the example above, the class great\script will match the app/libraries/script.php file, and the namespace great\library will march the app/libraries/greatlibrary folder, trying to locate all class of future requests to the great\library in this folder.
+
+You can specify any folder in the plugin, so in this case you are not limited to the main or the modules folder.
