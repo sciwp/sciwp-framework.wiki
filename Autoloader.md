@@ -63,26 +63,28 @@ You can configure the autoloader using the configuration array in the `plugin/co
 
 ### How to add routes to the autoloader
 
-You can configure autoloading routes manually by using the autoload array in the `plugin/config.php` file. Both the folder names adn the file names are relative to the plugin folder.
+You can configure autoloading routes manually by using the autoload array in the `plugin/config.php` file. Both the folder names and the file names are relative to the plugin folder. Here is an example:
 
-`autoload [
-  'Manual\Test' => 'app/some/test',
-  'Hey\You' => 'app/some/folder',
-]`
+```autoload [
+  'Manual\Test' => 'App/Example/Test',
+  'ThirdParty\Library' => 'Libraries/CustomLibrary',
+]
+```
 
-In the example above, the route `Manual\Test` will match the `plugin/app/Some/House.php` class file. In the next example, the `Hey/You` route will match the `plugin/app/Some/Folder` directory, redirecting all requests to classe using the `Hey/You` namespace to the `plugin/app/Some/Folder` directory, overwriting the default folder structure.
+In the example above, the class `Manual\Test` matches a class and the autoloader will search for it in the `App/Example/Test.php` file. In the next example, the `hirdParty\Library` route matches a namespace and the framework will search for all classes in this namespace in the `Libraries/CustomLibrary` directory, overwriting the default folder structure configuration.
 
 You can specify any folder in the plugin, so in this case you are not limited to the main or the modules folder.
 
 ### How to add libraries to the autoloader
 
-It's possible to include libraries which use their own namespaces. To add libraries to the autoloader you can use the libraries option in the`plugin/config.php` file
+It's possible to include libraries which use their own namespaces using the autoload array. To add libraries to the autoloader you can, for example, create a libraries folder inside the plugin folder and place the libraries there. Then, justa add the routes to the autoload array:
 
-`autoload [
-  'great\script' => 'app/libraries/script'
-  'great\library' => 'app/libraries/greatlibrary',
-]`
+```autoload [
+  great\script' => 'libraries/script'
+  great\library' => 'libraries/greatlibrary',
+]
+```
 
-In the example above, the class great\script will match the app/libraries/script.php file, and the namespace great\library will march the app/libraries/greatlibrary folder, trying to locate all class of future requests to the great\library in this folder.
+In the example above, the class **great\script** will match the `libraries/script.php` file, and the namespace **great\library** will march the `libraries/greatlibrary` folder, trying to locate all class of future requests to the **great\library** in this folder.
 
 You can specify any folder in the plugin, so in this case you are not limited to the main or the modules folder.
