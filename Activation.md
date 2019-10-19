@@ -1,15 +1,15 @@
 Wormvc includes an activation service where you can check the PHP and the WordPress version and allow or disallow the plugin installation if it does not meet the requirements. You can also add checks for plugin dependencies and add custom activation rules and messages.
 
-## Main activation service configuration
+## Activation service configuration
 Yoou can add the basic activation requirements using the config array inside the `plugin/config.php` file, under the **activation** section.
 
 ### How to set the required WordPress version
 
-To set the required WordPress version, open the `plugins/config.php` file and locate the **activation['wordpress']** option array. Here you can set three options:
+To set the required WordPress version, open the `plugins/config.php` file and locate the **activation['wordpress']** setting. Here you can set three options:
 
 * **enabled (boolean):** Set to true or false to enable or disable the WordPress version check.
 * **version (string):** Set here the required WordPress version required by yout plugin.
-* **message (boolean):** Configure the message that will be displayed in case WordPress is not updated to the required version. You can use the %1$s and the the %2$s variables in the string, which will be replaced by the plugin name and the required WordPress version respectively.
+* **message (string):** Configure the message that will be displayed in case WordPress is not updated to the required version. You can use the %1$s and the the %2$s variables in the string, which will be replaced by the plugin name and the required WordPress version respectively.
 
 Here is an example of the the php activation configuration:
 
@@ -34,11 +34,11 @@ If the **activation['wordpress']** is not configured, the framework will not che
 
 ### How to set the required PHP version
 
-To set the required PHP version, open the `plugins/config.php` file and locate the **activation['php']** option array. Here you can set three options:
+To set the required PHP version, open the `plugins/config.php` file and locate the **activation['php']** setting. Here you can set three options:
 
 * **enabled (boolean):** Set to true or false to enable or disable the PHP version check.
 * **version (string):** Set here the required PHP version required by yout plugin.
-* **enabled (boolean):** Configure the message that will be displayed in case PHPis not updated to the required version. You can use the %1$s and the the %2$s variables in the string, which will be replaced by the plugin name and the required PHP version respectively.
+* **message (string):** Configure the message that will be displayed in case PHP is not updated to the required version. You can use the %1$s and the the %2$s variables in the string, which will be replaced by the plugin name and the required PHP version respectively.
 
 Here is an example of the the php activation configuration:
 
@@ -62,5 +62,29 @@ Using this shorthand, the framework will set a default error mesage.
 If the **activation['php']** is not configured, the framework will not check for the PHP version when the plugin is enabled.
 
 ### How to set the required Plugins
+
+You can configure a list of plugin which will be required on the plugin activation. To set these dependencies, open the file `plugins/config.php` and locate the **activation['plugins']** setting.
+
+In this array you can set the list of plugins as a pair of keys and plugin array. Each key should be the WordPress internal plugin name. Here are the settings you can set for each plugin:
+
+* **name (string):** The name of the plugin.
+* **message (string):** The message that will be displayed in case the referenced plugin is not found or enabled. You can use the %1$s and the the %2$s variables in the string, which will be replaced by your plugin name and the required plugin name. If the message is not present, a default message will be displayed.
+
+Here is an example of the the plugins activation configuration:
+
+```
+'plugins' => [
+  'xplugin' => [
+    'name' => 'The X Plugin',
+    'message' => '<p>'.__('The %1$s plugin requires the plugin %2$s.', 'text-domain'),
+  ],
+  'yplugin'
+],
+```
+Replace **text-domain** by the text domain you are using in your plugin, if any.
+
+As you can see, you can also use a shorthand configuration and just set a plugin id as a value, without the matching array. In this case, the name of the plugin will be this value, and the default message will be displayed if the plugin is not found.
+
+If the **activation['plugins']** setting is not configured, the framework will not check any required plugin.
 
 ## Custom activation rules
