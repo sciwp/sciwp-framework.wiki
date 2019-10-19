@@ -26,7 +26,6 @@ You can also use a shorthand configuration and just set the **activation['wordpr
 
 ```
 'wordpress' => '4.6',
-],
 ```
 Using this shorthand, the framework will set a default error mesage.
 
@@ -55,7 +54,6 @@ You can also use a shorthand configuration and just set the **activation['php']*
 
 ```
 'php' => '7.1',
-],
 ```
 Using this shorthand, the framework will set a default error mesage.
 
