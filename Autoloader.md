@@ -65,7 +65,8 @@ You can configure the autoloader using the configuration array in the `plugin/co
 
 You can configure autoloading routes manually by using the autoload array in the `plugin/config.php` file. Both the folder names and the file names are relative to the plugin folder. Here is an example:
 
-```autoload [
+```
+autoload [
   'Manual\Test' => 'App/Example/Test',
   'ThirdParty\Library' => 'Libraries/CustomLibrary',
 ]
@@ -79,7 +80,8 @@ You can specify any folder in the plugin, so in this case you are not limited to
 
 It's possible to include libraries which use their own namespaces using the autoload array. To add libraries to the autoloader you can, for example, create a libraries folder inside the plugin folder and place the libraries there. Then, justa add the routes to the autoload array:
 
-```autoload [
+```
+autoload [
   great\script' => 'libraries/script'
   great\library' => 'libraries/greatlibrary',
 ]
