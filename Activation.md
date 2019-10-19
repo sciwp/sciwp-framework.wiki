@@ -14,14 +14,27 @@ To set the required WordPress version, open the `plugins/config.php` file and lo
 Here is an example of the the php activation configuration:
 
 ```
-'php' => [
+'wordpress' => [
   'enabled' => false,
-  'version' => '5.1',
-  'error' => __('The %1$s plugin requires PHP version %2$s or greater.', 'text-domain'),
+  'version' => '4.6',
+  'error' => __('The %1$s plugin requires the %2$s WordPress version or greater.', 'text-domain'),
 ],
 ```
+Replace **text-domain** by the text domain you are using in your plugin, if any.
+
+You can also use a shorthand configuration and just set the **activation['wordpress']** value to the required WordPress version.
+
+```
+'wordpress' => '4.6',
+],
+```
+Using this shorthand, the framework will set a default error mesage.
+
+If the **activation['wordpress']** is not configured, the framework will not check for the WordPress version.
 
 ### How to set the required PHP version
+
+
 
 ### How to set the required Plugins
 
