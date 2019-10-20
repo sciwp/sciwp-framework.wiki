@@ -182,7 +182,7 @@ $pluginInstance->service('activation')->addAction('action_name','\MyPlugin\actio
 You can also set static class methods in the same way, but don't forget to specify the full namespace of the class and the method.
 
 ```
-$plugin->service('activation')->addAction('action_name', '\Namespace\Class::method', [$param1, $param2]);
+$plugin->service('activation')->addAction('action_name', '\Namespace\Class::actionMethod', [$param1, $param2]);
 ```
 
 ### Using a method of a class instance
@@ -190,13 +190,13 @@ $plugin->service('activation')->addAction('action_name', '\Namespace\Class::meth
 The `addAction` function can also accept functions of an existing class instance. To do that, you just need to specify the function in the addCheck function as an array with the object and the method to be called:
 
 ```
-$plugin->service('activation')->addAction('check_name', [$instance, 'method'], [$param1, $param2]);
+$plugin->service('activation')->addAction('action_name', [$instance, 'method'], [$param1, $param2]);
 ```
 ### Using a file
 It's also possible to use a PHP script as an action. Yo use a PHP file, just send a file path instead of the function or method name:
 
 ```
 $fullFilePath = $plugin->getDir() . '/path/to/script';
-$plugin->service('activation')->addAction('check_name', $fullFilePath);
+$plugin->service('activation')->addAction('action_name', $fullFilePath);
 ```
 You can also set actions when the plugin is disabled. To add them check the [Deactivation](https://github.com/wormvc/wormvc/wiki/Activation/_) section of this wiki.
