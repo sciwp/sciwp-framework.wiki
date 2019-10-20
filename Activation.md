@@ -182,7 +182,7 @@ $pluginInstance->service('activation')->addAction('action_name','\MyPlugin\actio
 You can also set static class methods in the same way, but don't forget to specify the full namespace of the class and the method.
 
 ```
-$plugin->service('activation')->addAction('action_name', '\Namespace\Class::actionMethod', [$param1, $param2]);
+$plugin->service('activation')->addAction('action_name', '\Namespace\Class::method', [$param1, $param2]);
 ```
 
 ### Using a method of a class instance
