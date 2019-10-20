@@ -96,7 +96,7 @@ The activation service allows to set custom activation rules using the addCheck 
 Here is an example of how to add a funciton to the Activation service check list:
 
 ```
-namespace MyPlugin
+namespace MyPlugin;
 ...
 function customActivationFunction() {
   $message = __('This condition will walways fail,'text-domain');
@@ -111,7 +111,7 @@ You should write the logic for the checks inside the functions and return **true
 You can also send parameters to these functions, via a **third parameter** if the `addCheck` function:
 
 ```
-namespace MyPlugin
+namespace MyPlugin;
 ...
 function customActivationFunction($param1, $param2) {
   if ($param1) return true;
