@@ -147,3 +147,62 @@ $plugin->service('activation')->addCheck('check_name', $fullFilePath);
 ```
 The **Activation service** will get the result of the script to verify the condition.
 
+## Custom activation actions
+
+The **Activation service** allows to set a list of actions to execute after each plugin is correctly enabled. To do so you can use the AddAction function.
+
+### Using a function or a static method
+
+Here is an example of how to add a funciton to the Activation service check list:
+
+```
+namespace MyPlugin;
+...
+function customActivationFunction() {
+  $message = __('This condition will walways fail,'text-domain');
+  return ($message);
+}
+
+// Add the function te activation checks
+$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customActivationFunction');
+```
+You should write the logic for the checks inside the functions and return **true** if the check is correct, and an **error message** if it fails.
+
+You can also send parameters to these functions, via a **third parameter** if the `addCheck` function:
+
+```
+namespace MyPlugin;
+...
+function customActivationFunction($param1, $param2) {
+  if ($param1) return true;
+  if (param2) {
+    return __('Message 1,'text-domain');
+  }
+  return __('Message 2,'text-domain');
+}
+
+// Add the function te activation checks
+$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customActivationFunction', [$param1, $param2]);
+```
+
+You can also set static class methods in the same way, but don't forget to specify the full namespace of the class and the method.
+
+```
+$plugin->service('activation')->addCheck('check_name', '\Namespace\Class::method', [$param1, $param2]);
+```
+
+### Using a method of a class instance
+
+The `addCheck` function can also accept functions of an existing class instance. To do that, you just need to specify the function in the addCheck function as an array with the object and the method to be called:
+
+```
+$plugin->service('activation')->addCheck('check_name', [$instance, 'method'], [$param1, $param2]);
+```
+### Using a file
+It's also possible to use a PHP file. The only condition is that the file should contain a PHP script returning true if the check is correct or string reprensenting the error if the check is false:
+
+```
+$fullFilePath = $plugin->getDir() . '/path/to/script';
+$plugin->service('activation')->addCheck('check_name', $fullFilePath);
+```
+The **Activation service** will get the result of the script to verify the condition.
