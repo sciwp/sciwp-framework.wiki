@@ -89,7 +89,11 @@ If the **activation['plugins']** setting is not configured, the framework will n
 
 ## Custom activation rules
 
-The activation service allows to set custom activation rules using the addCheck function. To do so, you first need to add the plugin to Wormvc and then add the check. Here is an example of how to add new checks:
+The activation service allows to set custom activation rules using the addCheck function. To do so, you first need to add the plugin to Wormvc and then add the check. Here are some examples of how to add new checks:
+
+### Using a function or a static method
+
+Here is an example of how to add a funciton to the Activation service check list:
 
 ```
 namespace MyPlugin
@@ -125,8 +129,25 @@ function customActivationFunction($param1, $param2) {
 $pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customActivationFunction', [$param1, $param2]);
 ```
 
+You can also set static class methods in the same way, but don't forget to specify the full namespace of the class and the method.
+
+```
+$plugin->service('activation')->addCheck('check_name', '\Namespace\Class::method', [$param1, $param2]);
+```
+
+### Using a method of a class instance
+
 The `addCheck` function can also accept functions of an existing class instance. To do that, you just need to specify the function in the addCheck function as an array with the object and the method to be called:
 
 ```
-$plugin->service('activation')->addCheck('check_name', [$instance, 'method'], [$cosa, $cosa2]);
+$plugin->service('activation')->addCheck('check_name', [$instance, 'method'], [$param1, $param2]);
 ```
+### Using a file
+It's also possible to use a PHP file. The only condition is that the file should contain a PHP script returning true if the check is correct or string reprensenting the error if the check is false:
+
+```
+$fullFilePath = $plugin->getDir() . '/path/to/script';
+$plugin->service('activation')->addCheck('check_name', $fullFilePath);
+```
+The **Activation service** will get the result of the script to verify the condition.
+
