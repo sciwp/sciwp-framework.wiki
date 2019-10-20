@@ -98,13 +98,13 @@ Here is an example of how to add a funciton to the Activation service check list
 ```
 namespace MyPlugin;
 ...
-function customActivationFunction() {
+function customCheckFunction() {
   $message = __('This condition will walways fail,'text-domain');
   return ($message);
 }
 
-// Add the function te activation checks
-$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customActivationFunction');
+// Add the function the activation checks
+$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customCheckFunction');
 ```
 You should write the logic for the checks inside the functions and return **true** if the check is correct, and an **error message** if it fails.
 
@@ -113,7 +113,7 @@ You can also send parameters to these functions, via a **third parameter** if th
 ```
 namespace MyPlugin;
 ...
-function customActivationFunction($param1, $param2) {
+function customCheckFunction($param1, $param2) {
   if ($param1) return true;
   if (param2) {
     return __('Message 1,'text-domain');
@@ -121,8 +121,8 @@ function customActivationFunction($param1, $param2) {
   return __('Message 2,'text-domain');
 }
 
-// Add the function te activation checks
-$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customActivationFunction', [$param1, $param2]);
+// Add the function the activation checks
+$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customCheckFunction', [$param1, $param2]);
 ```
 
 You can also set static class methods in the same way, but don't forget to specify the full namespace of the class and the method.
@@ -153,56 +153,50 @@ The **Activation service** allows to set a list of actions to execute after each
 
 ### Using a function or a static method
 
-Here is an example of how to add a funciton to the Activation service check list:
+Here is an example of how to add a function to the Activation service action list:
 
 ```
 namespace MyPlugin;
 ...
-function customActivationFunction() {
-  $message = __('This condition will walways fail,'text-domain');
-  return ($message);
+function actionFunction() {
+  // Here the code of your action
 }
 
-// Add the function te activation checks
-$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customActivationFunction');
+// Add the function the activation checks
+$pluginInstance->service('activation')->addAction('action_name','\MyPlugin\actionFunction');
 ```
-You should write the logic for the checks inside the functions and return **true** if the check is correct, and an **error message** if it fails.
 
-You can also send parameters to these functions, via a **third parameter** if the `addCheck` function:
+You can also send parameters to these functions using **third parameter** if the `addAction` function:
 
 ```
 namespace MyPlugin;
 ...
-function customActivationFunction($param1, $param2) {
-  if ($param1) return true;
-  if (param2) {
-    return __('Message 1,'text-domain');
-  }
-  return __('Message 2,'text-domain');
+function actionFunction($param1, $param2) {
+  // Here the code of your action
 }
 
-// Add the function te activation checks
-$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customActivationFunction', [$param1, $param2]);
+// Add the function the activation checks
+$pluginInstance->service('activation')->addAction('action_name','\MyPlugin\actionFunction', [$param1, $param2]);
 ```
 
 You can also set static class methods in the same way, but don't forget to specify the full namespace of the class and the method.
 
 ```
-$plugin->service('activation')->addCheck('check_name', '\Namespace\Class::method', [$param1, $param2]);
+$plugin->service('activation')->addAction('action_name', '\Namespace\Class::method', [$param1, $param2]);
 ```
 
 ### Using a method of a class instance
 
-The `addCheck` function can also accept functions of an existing class instance. To do that, you just need to specify the function in the addCheck function as an array with the object and the method to be called:
+The `addAction` function can also accept functions of an existing class instance. To do that, you just need to specify the function in the addCheck function as an array with the object and the method to be called:
 
 ```
-$plugin->service('activation')->addCheck('check_name', [$instance, 'method'], [$param1, $param2]);
+$plugin->service('activation')->addAction('check_name', [$instance, 'method'], [$param1, $param2]);
 ```
 ### Using a file
-It's also possible to use a PHP file. The only condition is that the file should contain a PHP script returning true if the check is correct or string reprensenting the error if the check is false:
+It's also possible to use a PHP script as an action. Yo use a PHP file, just send a file path instead of the function or method name:
 
 ```
 $fullFilePath = $plugin->getDir() . '/path/to/script';
-$plugin->service('activation')->addCheck('check_name', $fullFilePath);
+$plugin->service('activation')->addAction('check_name', $fullFilePath);
 ```
-The **Activation service** will get the result of the script to verify the condition.
+You can also set actions when the plugin is disabled. To add them check the [Deactivation](https://github.com/wormvc/wormvc/wiki/Activation/_) section of this wiki.
