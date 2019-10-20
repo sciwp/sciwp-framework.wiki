@@ -199,4 +199,4 @@ It's also possible to use a PHP script as an action. Yo use a PHP file, just sen
 $fullFilePath = $plugin->getDir() . '/path/to/script';
 $plugin->service('activation')->addAction('action_name', $fullFilePath);
 ```
-You can also set actions when the plugin is disabled. To add them check the [Deactivation](https://github.com/wormvc/wormvc/wiki/Activation/_) section of this wiki.
+You can also set actions when the plugin is disabled. To add them check the [Deactivation](https://github.com/wormvc/wormvc/wiki/Deactivation/_) section of this wiki.
