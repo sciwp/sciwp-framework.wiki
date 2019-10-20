@@ -1,5 +1,7 @@
 Wormvc includes an activation service where you can check the PHP and the WordPress version and allow or disallow the plugin installation if it does not meet the requirements. You can also add checks for plugin dependencies and add custom activation rules and messages.
 
+This service uses the `register_activation_hook` wordpress function, but adds more flexibility.
+
 ## Activation service configuration
 Yoou can add the basic activation requirements using the config array inside the `plugin/config.php` file, under the **activation** section.
 
@@ -86,3 +88,45 @@ As you can see, you can also use a shorthand configuration and just set a plugin
 If the **activation['plugins']** setting is not configured, the framework will not check any required plugin.
 
 ## Custom activation rules
+
+The activation service allows to set custom activation rules using the addCheck function. To do so, you first need to add the plugin to Wormvc and then add the check. Here is an example of how to add new checks:
+
+```
+namespace MyPlugin
+
+...
+
+// A custom function
+function customActivationFunction() {
+  $message = __('This condition will walways fail,'text-domain');
+  return ($message);
+}
+
+// Add the function te activation checks
+$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customActivationFunction');
+```
+You should write the logic for the checks inside the functions and return **true** if the check is correct, and an **error message** if it fails.
+
+You can also send parameters to these functions, via a **third parameter** if the `addCheck` function:
+
+```
+namespace MyPlugin
+
+// A custom function
+function customActivationFunction($param1, $param2) {
+  if ($param1) return true;
+  if (param2) {
+    return __('Message 1,'text-domain');
+  }
+  return __('Message 2,'text-domain');
+}
+
+// Add the function te activation checks
+$pluginInstance->service('activation')->addCheck('check_name','\MyPlugin\customActivationFunction', [$param1, $param2]);
+```
+
+The `addCheck` function can also accept functions of an existing class instance. To do that, you just need to specify the function in the addCheck function as an array with the object and the method to be called:
+
+```
+$plugin->service('activation')->addCheck('check_name', [$instance, 'method'], [$cosa, $cosa2]);
+```
