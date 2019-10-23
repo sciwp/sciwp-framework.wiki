@@ -38,14 +38,34 @@ $orc = Orc::create([
 
 In Wormvc the attributes of the models are stored in the **$attributes** array, but you can set or get the attributes just like a standard attribute of any other PHP class, as Wormvc hooks into the **__get** and **__set** magic methods:
 
+```
 // Set an attribute
 $orc->faction = 'alliance';
 
 // This will print _alliance_
 echo($orc->faction);
-
+```
 ## How to save a model instance
 
-The attributes represent the data which is usually mapped to a database, which is the WordPress database by default. To save or store the an instance of 
+The attributes represent the data which is usually mapped to a database, which is the WordPress database by default. To save or store an instance into the database you just to use the **save** method:
+ 
+```
+$orc->save();
+```
+When a model is saved, the id of the object will be added to the model as an attribute.
 
+## How to update a model instance
 
+If you update some attributes and then want to update the model into the database, just use the save method again.
+```
+$orc->faction = 'neutral';
+$orc->save();
+```
+
+## How to delete a model instance
+
+If you update some attributes and then want to update the model into the database, just use the save method again.
+```
+$orc->faction = 'neutral';
+$orc->save();
+```
