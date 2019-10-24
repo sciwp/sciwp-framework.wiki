@@ -2,7 +2,52 @@ Wormvc allows to create models, link them to database tables and execute queries
 
 ## Defining Models
 
-To create a model you just need to extend the class **YourPlugin\Wormvc\Model**. The attributes of the class will be stored in the $attributes array, which will be mapped with the model database table. Here is an example of how to create a model:
+To create a model you just need to extend the class **YourPlugin\Wormvc\Model**. Here is an example of how to create a model:
+
+```
+namespace MyPlugin\App\Models;
+use MyPlugin\Wormvc\Model;
+
+class Orc extends Model;
+{
+}
+```
+And the model is created. You don't need to configure anything else if you don't want to. You can create a new instance of a model like with any other PHP class:
+
+```
+use \MyPlugin\App\Models\Orc;
+
+$orc = new Orc([
+  'name' => 'Thrall',
+  'job' => "warchief'
+]);
+```
+
+As you can see, When creating a new instance, the attributes are sent along with an array. You can also create it by using the create static method:
+
+```
+use \MyPlugin\App\Models\Orc;
+
+$orc = Orc::create([
+  'name' => 'Thrall',
+  'job' => "warchief'
+]);
+```
+## Model attributes
+
+In Wormvc the attributes of the models are stored in the **$attributes**. The attributeswill be mapped with the model database table. You can set or get the attributes just like a standard attribute of any other PHP class, as Wormvc hooks into the **__get** and **__set** magic methods:
+
+```
+// Set an attribute
+$orc->faction = 'alliance';
+
+// This will print _alliance_
+echo($orc->faction);
+```
+You don't need to define the attributes in the class definition, as they will be mapped automatically based on its name with the database fields. However, you can use the $attributes array to set default values to the model attributes:
+
+Let's create a instance of the Orc class and assing default values to some attributes:
+
 ```
 namespace MyPlugin\App\Models;
 use MyPlugin\Wormvc\Model;
@@ -10,11 +55,13 @@ use MyPlugin\Wormvc\Model;
 class Orc extends Model;
 {
   protected $attributes = [
-    'faction' => 'horde',
+    'faction' => 'orde'
   ];
 }
 ```
-And the model is created. You don't need to configure anything else if you don't want to.
+
+
+
 
 ## Model Conventions
 
@@ -30,7 +77,7 @@ You can customize moth the table name and the database prefix using the **TABLE_
 namespace MyPlugin\App\Models;
 use MyPlugin\Wormvc\Model;
 
-class Orc extends Model;
+class Orcs extends Model;
 {
   // The table name
   const TABLE_NAME = 'orcs_table';
@@ -55,7 +102,7 @@ class Orc extends Model;
   const PRIMARY_KEY= 'orcId';
 }
 ```
-In this examble we assign the column ordId as the primary key column for the model.
+In this examble we assign the column orcId as the primary key column for the model.
 
 ### Auto increment
 
@@ -67,45 +114,12 @@ use MyPlugin\Wormvc\Model;
 
 class Orc extends Model;
 {
-  // Disabke auto increment
+  // Disable auto increment
   const AUTO_INCREMENT= false;
 }
 ```
 When disabling the auto increment option, you should also set a value for the primary key of each model instance, as it will not be generated automatically by the database. If the primary key value is not set and the model is saved, a unique id will be generated, although it will not have a relation with the primary key value of the previous element wich was saved.
 
-### Model attributes
-
-You don't need to define the attributes in the class definition, as it's only rquired when you want to assign a default value for some attributes. 
-
-Let's create a instance of the Orc class and assing values to some attributes:
-
-```
-use \MyPlugin\App\Models\Orc;
-
-$orc = new Orc([
-  'name' => 'Thrall',
-  'job' => "warchief'
-]);
-```
-As you can see, When creating a new instance, the attributes are sent with an array. You can also create instance using the create method:
-
-```
-$orc = Orc::create([
-  'name' => 'Thrall',
-  'job' => "warchief'
-]);
-```
-## How to add or get attributes
-
-In Wormvc the attributes of the models are stored in the **$attributes** array, but you can set or get the attributes just like a standard attribute of any other PHP class, as Wormvc hooks into the **__get** and **__set** magic methods:
-
-```
-// Set an attribute
-$orc->faction = 'alliance';
-
-// This will print _alliance_
-echo($orc->faction);
-```
 ## Save, Update and Delete operations
 
 
