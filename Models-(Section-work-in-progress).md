@@ -43,7 +43,7 @@ In this example we are Assigning the table `orcs_table` to the **Orc** model and
 
 ### Primary key
 
-Wormvc assumes that each table has a primary key column named `id`. You can define another colum for the primary key by using the PRIMARY_KEY constant in the model definition:
+Wormvc assumes that each table has a primary key column named `id`. You can define another colum for the primary key by using the **PRIMARY_KEY** constant in the model definition:
 
 ```
 namespace MyPlugin\App\Models;
@@ -55,7 +55,23 @@ class Orc extends Model;
   const PRIMARY_KEY= 'orcId';
 }
 ```
-In this examble we assign the column ordId as the primary key column for the model. 
+In this examble we assign the column ordId as the primary key column for the model.
+
+### Auto increment
+
+By default, a new field with an auto incremente value is expected for the primary key by default. However, this can be disabled by setting the value off the **AUTO_INCREMENT** constant to false. Here is an example:
+
+```
+namespace MyPlugin\App\Models;
+use MyPlugin\Wormvc\Model;
+
+class Orc extends Model;
+{
+  // Disabke auto increment
+  const AUTO_INCREMENT= false;
+}
+```
+When disabling the auto increment option, you should also set a value for the primary key of each model instance, as it will not be generated automatically by the database. If the primary key value is not set and the model is saved, a unique id will be generated, although it will not have a relation with the primary key value of the previous element wich was saved.
 
 ### Model attributes
 
