@@ -12,7 +12,11 @@ class Orc extends Model;
 {
 }
 ```
-And the model is created. You don't need to configure anything else if you don't want to. You can create a new instance of a model like with any other PHP class:
+And the model is created. You don't need to configure anything else if you don't want to.
+
+### Instantiation
+
+You can create a new instance of a model like with any other PHP class:
 
 ```
 use \MyPlugin\App\Models\Orc;
@@ -46,6 +50,8 @@ echo($orc->faction);
 ```
 You don't need to define the attributes in the class definition, as they will be mapped automatically based on its name with the database fields. However, you can use the $attributes array to set default values to the model attributes:
 
+### Default attributes
+
 Let's create a instance of the Orc class and assing default values to some attributes:
 
 ```
@@ -59,10 +65,6 @@ class Orc extends Model;
   ];
 }
 ```
-
-
-
-
 ## Model Conventions
 
 The previous example was simple, but there are some consideration and conventions you need to know.
