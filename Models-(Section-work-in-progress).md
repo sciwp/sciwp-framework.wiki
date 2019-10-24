@@ -1,8 +1,8 @@
 Wormvc allows to create models, link them to database tables and execute queries directly from the models in the same way you would do it with any other PHP framework. The idea behind the Wormvc core Model class is to provide a zero configuration abstraction, so the model just works by setting the database table matching the model.
 
-## How to create models with Wormvc
+## Defining Models
 
-To create a model you just need to extend the class **YourPlugin\Wormvc\Model**. The attributes of the class will be stored in the $attributes array, which will be mapped with the table attributes. You don't need to define the attributes in the class definition, as it's only rquired when you want to assign a default value for some attributes. Here is an example of how to create a model:
+To create a model you just need to extend the class **YourPlugin\Wormvc\Model**. The attributes of the class will be stored in the $attributes array, which will be mapped with the model database table. Here is an example of how to create a model:
 ```
 namespace MyPlugin\App\Models;
 use MyPlugin\Wormvc\Model;
@@ -14,7 +14,52 @@ class Orc extends Model;
   ];
 }
 ```
-And the model is created. You don't need to configure anything else if you don't want to. The class Orc will be matched with a table which name is the **plural** of **Orc**, in lowercase. The **wordpress table prefix** will also be added by default, so, for this model to work, the database table should be named **wp_orcs** if the prefix of the tables is the default one.
+And the model is created. You don't need to configure anything else if you don't want to.
+
+## Model Conventions
+
+The previous example was simple, but there are some consideration and conventions you need to know.
+
+### Table Names
+
+The class Orc we previously created will be matched with a table which name is the **plural** of **Orc**, in lowercase. The **wordpress table prefix** will also be added by default, so, for this model to work, the database table should be named **wp_orcs** if the prefix of the tables is the default one.
+
+You can customize moth the table name and the database prefix using the **TABLE_NAME** and the **TABLE_PREFIX** constansts. You can write any name for the name of the table and enable or disache the TABLE_PREFIX setting it to _true_ or to `false`.
+
+```
+namespace MyPlugin\App\Models;
+use MyPlugin\Wormvc\Model;
+
+class Orc extends Model;
+{
+  // The table name
+  const TABLE_NAME = 'orcs_table';
+
+  // Enable or disable the table prefix
+  const TABLE_PREFIX = false;
+}
+```
+In this example we are Assigning the table `orcs_table` to the **Orc** model and disabling the table prefix so it's not prended to the table name. The prefix is enabled by default.
+
+### Primary key
+
+Wormvc assumes that each table has a primary key column named `id`. You can define another colum for the primary key by using the PRIMARY_KEY constant in the model definition:
+
+```
+namespace MyPlugin\App\Models;
+use MyPlugin\Wormvc\Model;
+
+class Orc extends Model;
+{
+  // Primary key column name
+  const PRIMARY_KEY= 'orcId';
+}
+```
+In this examble we assign the column ordId as the primary key column for the model. 
+
+### Model attributes
+
+You don't need to define the attributes in the class definition, as it's only rquired when you want to assign a default value for some attributes. 
 
 Let's create a instance of the Orc class and assing values to some attributes:
 
@@ -45,6 +90,10 @@ $orc->faction = 'alliance';
 // This will print _alliance_
 echo($orc->faction);
 ```
+## Save, Update and Delete operations
+
+
+
 ## How to save a model instance
 
 The attributes represent the data which is usually mapped to a database, which is the WordPress database by default. To save or store an instance into the database you just to use the **save** method:
