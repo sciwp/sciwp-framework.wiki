@@ -61,7 +61,7 @@ use MyPlugin\Wormvc\Model;
 class Orc extends Model;
 {
   protected $attributes = [
-    'faction' => 'orde'
+    'faction' => 'horde'
   ];
 }
 ```
