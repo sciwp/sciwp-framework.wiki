@@ -142,6 +142,8 @@ use MyPlugin\Wormvc\Model;
 
 class Orc extends Model;
 {
+  const TIMESTAMPS = true;
+
   const CREATED_AT = 'date_created';
   const UPDATED_AT = 'date_updated';
   const DELETED_AT = 'date_deleted';
