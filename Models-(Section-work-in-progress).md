@@ -188,3 +188,25 @@ Our orc has completed its mission bringing diplomacy between the alliance and th
 ```
 $orc->delete();
 ```
+
+The `delete` method will permanently remove the record from the database. However, you can use the remove method to soft delete the record, as it will just set **deleted_at** timestamp value to the current date. TO use this method, the **TIMESTAMP** constant must be set to true.
+
+```
+$orc->remove();
+```
+
+In case tyou want to use another field to store the date, you just need to set the name of the field as the value for the **DELETED_AT** constant in the model definition:
+
+```
+namespace MyPlugin\App\Models;
+use MyPlugin\Wormvc\Model;
+
+class MyModel extends Model;
+{
+ // Enable timestamps
+  const TIMESTAMPS = true;
+
+  // Switch the default field
+  const DELETED_AT = 'field_name';
+}
+```
