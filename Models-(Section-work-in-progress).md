@@ -122,6 +122,32 @@ class Orc extends Model;
 ```
 When disabling the auto increment option, you should also set a value for the primary key of each model instance, as it will not be generated automatically by the database. If the primary key value is not set and the model is saved, a unique id will be generated, although it will not have a relation with the primary key value of the previous element wich was saved.
 
+### Timestamps
+
+The timestamps are a set of optional fields to track the changes of a database record, so it's possible to know when a record was created, when it was updated for the last time and when it was deleted, if that's the case. To enable the timestamps, just set the `TIMESTAMPS` constant to tru when defining a model.
+
+```
+namespace MyPlugin\App\Models;
+use MyPlugin\Wormvc\Model;
+
+class Orc extends Model;
+{
+  const TIMESTAMPS = true;
+}
+```
+By default, the model will search for the fields `created_at`, `updated_at` and `deleted_at`, which you need to add to the database table used by the model. However, you can configure the name of these fields by changing the value of the **CREATED_AT**, **UPDATED_AT** and **DELETED_AT** constants:
+```
+namespace MyPlugin\App\Models;
+use MyPlugin\Wormvc\Model;
+
+class Orc extends Model;
+{
+  const CREATED_AT = 'date_created';
+  const UPDATED_AT = 'date_updated';
+  const DELETED_AT = 'date_deleted';
+}
+```
+When these fields are set, Wormvc will update them when the records of a model change.
 ## Save, Update and Delete operations
 
 With Wormvc it is possible to save or update a model instance using functions of the model.
