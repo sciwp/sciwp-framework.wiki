@@ -259,11 +259,19 @@ The previous code will print the name of all the orcs whose strenght is lower th
 You can also add more conditions by just adding them as parameters of the `find` method:
 
 ```
-$orcs = App\Models\Orc::find(['strength', '<', 20 ], , ['armor', '>=', 3]);
+$orcs = App\Models\Orc::find(['strength', '<', 20 ], ['armor', '>=', 30]);
 
 foreach ($orcs as $orc) {
     echo $orc->name;
 }
 ```
 
-The previous code will print the name of all the orcs whose strenght is lower than 20 and whose armor points are more or equals than 3.
+The previous code will print the name of all the orcs whose strenght is lower than 20 **and** whose armor points are more or equals than 30. You can add all conditions you want, without limit.
+
+What happens if you want to get all orcs whose strenght is lower than 20 **or** whose armor points are more or equals than 30?. Easy; just add a third element to the second constraint array, which can take an OR or an AND value.
+
+```
+$orcs = App\Models\Orc::find(['strength', '<', 20 ], ['armor', '>=', 30, 'OR']);
+```
+
+YOu don't need to specify this third parameter value if the condition is an AND, as it's the default value.
