@@ -311,4 +311,4 @@ To get a single record for a model you can use the `one` method, which works alm
 ```
 $orcs = App\Models\Orc::one(2);
 ```
-
+It's important to say that this function will not get an array of instanves, but the instance it self in case it was found, or false if it was not found. You can use this function exactly like the `find` method, seatching for many records, but only the first instance found will be returned.
