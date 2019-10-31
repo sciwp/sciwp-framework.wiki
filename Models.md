@@ -217,7 +217,7 @@ class MyModel extends Model;
 
 Once you have created a model and the matching database table, you can start retrieving data from the database. Before entering in detail with the query builder, we are going to see how to retrieve both single model records or collections of records.
 
-## Retrieving all records
+### Retrieving all records
 
 You can retrieve all records of a model using the method `findAll`. Here is an example of how to retrieve all records of the model we previously created:
 
@@ -228,7 +228,6 @@ foreach ($orcs as $orc) {
     echo $orc->name;
 }
 ```
-
 However, it's not always the most optimum to get all records of a database table. You can easily paginate them via the $skip and $limit parameters, selecting only a range of records. If we wanto to create a list of orcs and we want to display 10 orcs per page, we can use the `findAll` method in this way to, for example, get the elements in the third page:
 
 ```
@@ -243,7 +242,7 @@ You can also use the `all` method to archive the same results, as  it's just an 
 $orcs = App\Models\Orc::all(20, 10);
 
 ```
-## Search for a set of records
+### Retrieve a set of records
 
 You can use the the `find` method to add constraints and search for a set of specific records. This is a dynamic method which allows to filter the data in many different ways. The constraints are added via arrays composed of a field to filter, an comparation operator and a value. Here is an example:
 
@@ -298,5 +297,18 @@ You can also omit the brackets and get the same results:
 $orcs = App\Models\Orc::find(2);
 ```
 
-If you want to paginate the result or get a specific range, you can add the $skip and the $limit parameters at the end, as the las two arguments. The only requirement is that these parameters are after all the constraints:
+If you want to paginate the result or get a specific range, you can add the `$skip` and the $limit parameters at the end, as the last two arguments. However, if you want to use the pagination all constraints must be between brackets, using the array format.
+
+```
+$orcs = App\Models\Orc::find(['strength', '<', 20 ], ['armor', '>=', 30, 'OR'], 20, 10);
+```
+This will get the third page of orcs, displaying ten per page.
+
+### Retrieve a single record
+
+To get a single record for a model you can use the `one` method, which works almos exatly as the find method, but limiting the results to one record. For example to get a single record you can use this function, which look for the orc whose primary key is 2.
+
+```
+$orcs = App\Models\Orc::one(2);
+```
 
