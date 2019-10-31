@@ -268,10 +268,35 @@ foreach ($orcs as $orc) {
 
 The previous code will print the name of all the orcs whose strenght is lower than 20 **and** whose armor points are more or equals than 30. You can add all conditions you want, without limit.
 
-What happens if you want to get all orcs whose strenght is lower than 20 **or** whose armor points are more or equals than 30?. Easy; just add a third element to the second constraint array, which can take an OR or an AND value.
+What happens if you want to get all orcs whose strenght is lower than 20 **or** whose armor points are more or equals than 30?. Easy; just add a third element to the second constraint array, which can take an **OR** or an **AND** value.
 
 ```
 $orcs = App\Models\Orc::find(['strength', '<', 20 ], ['armor', '>=', 30, 'OR']);
 ```
 
-YOu don't need to specify this third parameter value if the condition is an AND, as it's the default value.
+You don't need to specify this fourth value of the condition if you want to add an **AND** value, as it's the default value. You can even especify just an attribute name and the value it should take, in which case, the operator value will default to **equals (=)**, and the condition will be added as an **AND** condition. So, if for example you want to get all orcs which armor value is exactly 15, you can just use this query:
+
+```
+$orcs = App\Models\Orc::find(['armor', 30]);
+```
+
+In case you only have one constraint, you can omit the brackets:
+
+```
+$orcs = App\Models\Orc::find('armor', 30);
+```
+
+And that's not all, as you can just specify an element in the constraint array, in which case, the field name will default to the model primary key. For example, you can get the or whose primary key is 2 by this way:
+
+```
+$orcs = App\Models\Orc::find([2]);
+```
+
+You can also omit the brackets and get the same results:
+
+```
+$orcs = App\Models\Orc::find(2);
+```
+
+If you want to paginate the result or get a specific range, you can add the $skip and the $limit parameters at the end, as the las two arguments. The only requirement is that these parameters are after all the constraints:
+
