@@ -61,7 +61,9 @@ use MyPlugin\Wormvc\Model;
 class Orc extends Model;
 {
   protected $attributes = [
-    'faction' => 'horde'
+    'faction' => 'horde',
+    'strength' => 20,
+    'armor' => 10
   ];
 }
 ```
@@ -210,3 +212,58 @@ class MyModel extends Model;
   const DELETED_AT = 'field_name';
 }
 ```
+
+## Retrieving Models
+
+Once you have created a model and the matching database table, you can start retrieving data from the database. Before entering in detail with the query builder, we are going to see how to retrieve both single model records or collections of records.
+
+## Retrieving all records
+
+You can retrieve all records of a model using the method `findAll`. Here is an example of how to retrieve all records of the model we previously created:
+
+```
+$orcs = App\Models\Orc::findAll()
+
+foreach ($orcs as $orc) {
+    echo $orc->name;
+}
+```
+
+However, it's not always the most optimum to get all records of a database table. You can easily paginate them via the $skip and $limit parameters, selecting only a range of records. If we wanto to create a list of orcs and we want to display 10 orcs per page, we can use the `findAll` method in this way to, for example, get the elements in the third page:
+
+```
+$orcs = App\Models\Orc::findAll(20, 10);
+
+foreach ($orcs as $orc) {
+    echo $orc->name;
+}
+```
+You can also use the `all` method to archive the same results, as  it's just an alias to the `findAll` method:
+```
+$orcs = App\Models\Orc::all(20, 10);
+
+```
+## Search for a set of records
+
+You can use the the `find` method to add constraints and search for a set of specific records. This is a dynamic method which allows to filter the data in many different ways. The constraints are added via arrays composed of a field to filter, an comparation operator and a value. Here is an example:
+
+```
+$orcs = App\Models\Orc::find(['strength', '<', 20 ]);
+
+foreach ($orcs as $orc) {
+    echo $orc->name;
+}
+```
+The previous code will print the name of all the orcs whose strenght is lower than 20.
+
+You can also add more conditions by just adding them as parameters of the `find` method:
+
+```
+$orcs = App\Models\Orc::find(['strength', '<', 20 ], , ['armor', '>=', 3]);
+
+foreach ($orcs as $orc) {
+    echo $orc->name;
+}
+```
+
+The previous code will print the name of all the orcs whose strenght is lower than 20 and whose armor points are more or equals than 3.
