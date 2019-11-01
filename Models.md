@@ -317,7 +317,7 @@ $orcs = App\Models\Orc::one(2);
 ```
 It's important to say that this function will not get an array of instanves, but the instance it self in case it was found, or false if it was not found. You can use this function exactly like the `find` method, seatching for many records, but only the first instance found will be returned.
 
-## query builder
+## Query builder
 
 You can use the query method to start an advanced query with the model. The method will return the query itself so you can add condition after condition and get the results in the end. This is the most simple query, which will get all record in the database table without any conditions specified:
 
@@ -337,7 +337,30 @@ Allows to add a standard where clause, which accepts the next parameters:
 * **Operator**: The operator, which accepts any valid SQL comparation operator, like `'='`, `'>'`, `'>='`, `'<'`, `'<='` and more. If no value is specified, the operator `'='` will be used by default.
 * **Value**: The value to compare with the field value. The value is always required.
 * **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `true` to negate the constraint. Use `false` or omit the parameter to avoid negating it.
+* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
 * **Many**: By default, when you specify a set of value in a constraint, the field should match any of the values in the set, using `OR` by default. You can make the field match all values in the set by using `AND`. If this is not specified, `OR` will be used by default.
 
+You must specify at least a value, and the rest of the arguments are optional. Here is an example which uses all parameters:
 
+```
+$orcs = App\Models\Orc::query()->where([
+  'name', // Apply the constraint to the name filed
+  '=', //The condition operator
+  ['Trall', 'Orgrim'], // Value or array of values to compare
+  'AND', // Relation with the previous constraints
+  true, // The condition is not negated
+  'OR' // Match any of the specified values
+)->get();
+```
+
+However you usually will not need to specify all values for the paramteres. The previous clause can be also specified in this way, using the default values for the other parameters:
+
+```
+$orcs = App\Models\Orc::query()->where(['name', ['Trall', 'Orgrim'])->get();
+```
+
+You can cancatenate many where clauses by appending them to the returned value of the previous one:
+
+```
+$orcs = App\Models\Orc::query()->where(['name', ['Trall', 'Orgrim'])->where(['armor', '>', 5])->get();
+```
