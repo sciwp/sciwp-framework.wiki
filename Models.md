@@ -329,7 +329,7 @@ foreach ($orcs as $orc) {
 ```
 There are many constraints and options you can add. You can use them in any order, but the only one requirement is that the get method is used at the end to execute the query and get the results. In the next secitons you can view all query options.
 
-### Where clause
+### The where clause
 
 Allows to add a standard where clause, which accepts the next parameters:
 
@@ -338,7 +338,7 @@ Allows to add a standard where clause, which accepts the next parameters:
 * **Value**: The value to compare with the field value. The value is always required.
 * **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
-* **Many**: By default, when you specify a set of value in a constraint, the field should match any of the values in the set, using `OR` by default. You can make the field match all values in the set by using `AND`. If this is not specified, `OR` will be used by default.
+* **Any**: By default, when you specify a set of value in a constraint, the field should match any of the values in the set, using `OR` by default. You can make the field match all values in the set by using `AND`. If this is not specified, `OR` will be used by default.
 
 You must specify at least a value, and the rest of the arguments are optional. Here is an example which uses all parameters:
 
@@ -356,11 +356,32 @@ $orcs = App\Models\Orc::query()->where([
 However you usually will not need to specify all values for the paramteres. The previous clause can be also specified in this way, using the default values for the other parameters:
 
 ```
-$orcs = App\Models\Orc::query()->where(['name', ['Trall', 'Orgrim'])->get();
+$orcs = App\Models\Orc::query()->where('name', ['Trall', 'Orgrim'])->get();
 ```
 
 You can cancatenate many where clauses by appending them to the returned value of the previous one:
 
 ```
-$orcs = App\Models\Orc::query()->where(['name', ['Trall', 'Orgrim'])->where(['armor', '>', 5])->get();
+$orcs = App\Models\Orc::query()->where('name', ['Trall', 'Orgrim'])->where(['armor', '>', 5])->get();
+```
+
+Or if you want, it's possible to specify many constraints in the same where clause as long as they are between brackets, in array format:
+
+```
+$orcs = App\Models\Orc::query()->where(['name', ['Trall', 'Orgrim']], ['armor', '>', 5])->get();
+```
+### The whereAny clause
+
+This clause adds a standard where constraint, but validating the field value agains any of the values by default, in case an array of values is provided.
+
+```
+$orcs = App\Models\Orc::query()->whereAny(['name', ['Trall', 'Orgrim']])->where()->get();
+```
+
+### The whereAll clause
+
+This clause adds a standard where constraint, but validating the field value agains all the values by default, in case an array of values is provided.
+
+```
+$orcs = App\Models\Orc::query()->whereAll(['name', ['Trall', 'Orgrim']])->where()->get();
 ```
