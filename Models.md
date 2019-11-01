@@ -304,6 +304,10 @@ $orcs = App\Models\Orc::find(['strength', '<', 20 ], ['armor', '>=', 30, 'OR'], 
 ```
 This will get the third page of orcs, displaying ten per page.
 
+You can add many values in a constraint to, for instance, check if the value of a a field is equals to any value of a set. Here is an example:
+
+$orcs = App\Models\Orc::find(['name', '=', [Thrall, 'Orgrim']);
+
 ### Retrieve a single record
 
 To get a single record for a model you can use the `one` method, which works almos exatly as the find method, but limiting the results to one record. For example to get a single record you can use this function, which look for the orc whose primary key is 2.
@@ -312,3 +316,28 @@ To get a single record for a model you can use the `one` method, which works alm
 $orcs = App\Models\Orc::one(2);
 ```
 It's important to say that this function will not get an array of instanves, but the instance it self in case it was found, or false if it was not found. You can use this function exactly like the `find` method, seatching for many records, but only the first instance found will be returned.
+
+## query builder
+
+You can use the query method to start an advanced query with the model. The method will return the query itself so you can add condition after condition and get the results in the end. This is the most simple query, which will get all record in the database table without any conditions specified:
+
+```
+$orcs = App\Models\Orc::query()->get();
+foreach ($orcs as $orc) {
+    echo $orc->name;
+}
+```
+There are many constraints and options you can add. You can use them in any order, but the only one requirement is that the get method is used at the end to execute the query and get the results. In the next secitons you can view all query options.
+
+### Where clause
+
+Allows to add a standard where clause, which accepts the next parameters:
+
+* **Column**: The name of the column where you want to check the condition. If no value is specified, the default column will be the primary key of the model.
+* **Operator**: The operator, which accepts any valid SQL comparation operator, like `'='`, `'>'`, `'>='`, `'<'`, `'<='` and more. If no value is specified, the operator `'='` will be used by default.
+* **Value**: The value to compare with the field value. The value is always required.
+* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `true` to negate the constraint. Use `false` or omit the parameter to avoid negating it.
+* **Many**: By default, when you specify a set of value in a constraint, the field should match any of the values in the set, using `OR` by default. You can make the field match all values in the set by using `AND`. If this is not specified, `OR` will be used by default.
+
+
