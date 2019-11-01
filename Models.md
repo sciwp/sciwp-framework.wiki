@@ -375,7 +375,7 @@ $orcs = App\Models\Orc::query()->where(['name', ['Trall', 'Orgrim']], ['armor', 
 This clause adds a standard where constraint, but validating the field value agains any of the values by default, in case an array of values is provided.
 
 ```
-$orcs = App\Models\Orc::query()->whereAny(['name', ['Trall', 'Orgrim']])->where()->get();
+$orcs = App\Models\Orc::query()->whereAny(['name', '=', ['Trall', 'Orgrim']])->where()->get();
 ```
 
 ### The whereAll clause
@@ -383,5 +383,6 @@ $orcs = App\Models\Orc::query()->whereAny(['name', ['Trall', 'Orgrim']])->where(
 This clause adds a standard where constraint, but validating the field value agains all the values by default, in case an array of values is provided.
 
 ```
-$orcs = App\Models\Orc::query()->whereAll(['name', ['Trall', 'Orgrim']])->where()->get();
+$orcs = App\Models\Orc::query()->whereAll(['name', 'LIKE', ['%tr%', '%al%']])->where()->get();
 ```
+The the previous example we are searching for any orc whose name matches all the patterns in the array.
