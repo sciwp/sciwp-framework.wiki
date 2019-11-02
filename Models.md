@@ -336,8 +336,8 @@ Allows to add a standard where clause, which accepts the next parameters:
 * **Column**: The name of the column where you want to check the condition. If no value is specified, the default column will be the primary key of the model.
 * **Operator**: The operator, which accepts any valid SQL comparation operator, like `'='`, `'>'`, `'>='`, `'<'`, `'<='` and more. If no value is specified, the operator `'='` will be used by default.
 * **Value**: The value to compare with the field value. The value is always required.
-* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Any**: By default, when you specify a set of value in a constraint, the field should match any of the values in the set, using `OR` by default. You can make the field match all values in the set by using `AND`. If this is not specified, `OR` will be used by default.
 
 You must specify at least a value, and the rest of the arguments are optional. Here is an example which uses all parameters:
@@ -479,8 +479,8 @@ Add a where clause using the less than `<` operator. It acceps a field and a val
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 
 ```
 $orcs = App\Models\Orc::query()->whereLt ('armor', 30)->get();
@@ -499,8 +499,8 @@ Add a where clause using the less or equals `<=` operator. It acceps a field and
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 
 ```
 $orcs = App\Models\Orc::query()->whereLte('armor', 30)->get();
@@ -519,8 +519,8 @@ Add a where clause using the greater than `>` operator. It acceps a field and a 
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 
 ```
 $orcs = App\Models\Orc::query()->whereGt('armor', 30)->get();
@@ -539,8 +539,8 @@ Add a where clause using the greater or equals `>=` operator. It acceps a field 
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 
 ```
 $orcs = App\Models\Orc::query()->whereGte('armor', 30)->get();
@@ -559,8 +559,8 @@ Add a where clause using the less than `<` operator, appending it to the previou
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `OR` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLt ('armor', 30)->get();
@@ -579,8 +579,8 @@ Add a where clause using the less or equals `<=` operator, appending it to the p
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `OR` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLte('armor', 30)->get();
@@ -599,8 +599,8 @@ Add a where clause using the greater than `>` operator, appending it to the prev
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `OR` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGt('armor', 30)->get();
@@ -620,8 +620,8 @@ Add a where clause using the greater or equals `>=` operator, appending it to th
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `OR` will be used by default.
-* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGte('armor', 30)->get();
