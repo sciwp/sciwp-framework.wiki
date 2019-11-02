@@ -371,7 +371,7 @@ Or if you want, it's possible to specify many constraints in the same where clau
 $orcs = App\Models\Orc::query()->where(['name', ['Trall', 'Orgrim']], ['armor', '>', 5])->get();
 
 ```
-### whereNot
+### The whereNot clause
 
 This clause adds a negated standard where constraint
 
@@ -425,7 +425,7 @@ $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAny(['name', 
 ```
 The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches any the patterns in the array.
 
-### The orWhereAllclause
+### The orWhereAll clause
 
 This clause adds a orWhere constraint, but validating the field value agains all the values if an array of values is provided.
 
@@ -434,3 +434,4 @@ $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAll(['name', 
 ```
 The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches all the patterns in the array.
 
+### The whereRaw clause
