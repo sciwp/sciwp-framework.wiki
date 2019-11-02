@@ -472,3 +472,23 @@ This clause adds a negated orWhereRaw caluse, appending it to the previous one u
 $orcs = App\Models\Orc::query()->whereRaw("armor > 10")->orWhereNotRaw("strength < 20")->get();
 ```
 The previous query will search for all the orcs whose armor is more than 10 points or whose strength is not lower than 20 points.
+
+### The whereLess clause
+
+Add a where clause using the less than `<` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
+
+* **Field**: The name of the table column to compare.
+* **Value**: The value to compare agains the field.
+* **And|Or**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Negation**: It's used to negate the current constraint, getting the opposite condition. Use `false` to negate the constraint or use `true` or omit the parameter to avoid negating it.
+
+```
+$orcs = App\Models\Orc::query()->whereLess('armor', 30)->get();
+```
+The previous query will select all orcs whose armor is lower than 30 points.
+
+It's also possible to use an array or a set of arrays containing multiple queries.
+```
+$orcs = App\Models\Orc::query()->whereLess(['armor', 30],['strength', 15])->get();
+```
+The previous query will select all orcs whose armor is lower than 30 points and whose strength is lower than 15 points.
