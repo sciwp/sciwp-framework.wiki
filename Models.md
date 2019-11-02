@@ -435,3 +435,40 @@ $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAll(['name', 
 The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches all the patterns in the array.
 
 ### The whereRaw clause
+
+This clause appends a custom raw SQL query to the query. It accepts three argumens:
+
+* **Query**: The raw query in SQL format.
+* **Replacement**: If this is set to true, the dangerous characters will be raplaced. This option is set to false by default.
+
+```
+$orcs = App\Models\Orc::query()->whereRaw("strength < 20")->get();
+```
+The previous query will search for all the orcs whose strength is lower than 20 points.
+
+### The whereNotRaw clause
+
+This clause adds a negated whereRaw caluse. It also accepts a second parameter to replace some dangerous characters.
+
+```
+$orcs = App\Models\Orc::query()->whereNotRaw("strength < 20")->get();
+```
+The previous query will search for all the orcs whose strength is not lower than 20 points.
+
+### The orWhereRaw clause
+
+This clause appends a custom raw SQL query to the query, appending it to the previous one using the `OR` operator. It also accepts a second parameter to replace some dangerous characters.
+
+```
+$orcs = App\Models\Orc::query()->whereRaw("armor > 10")->orWhereRaw("strength < 20")->get();
+```
+The previous query will search for all the orcs whose armor is more than 10 points or whose strength is lower than 20 points.
+
+### The orWhereNotRaw clause
+
+This clause adds a negated orWhereRaw caluse, appending it to the previous one using the `OR` operator. It also accepts a second parameter to replace some dangerous characters.
+
+```
+$orcs = App\Models\Orc::query()->whereRaw("armor > 10")->orWhereNotRaw("strength < 20")->get();
+```
+The previous query will search for all the orcs whose armor is more than 10 points or whose strength is not lower than 20 points.
