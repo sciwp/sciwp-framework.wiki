@@ -425,11 +425,12 @@ $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAny(['name', 
 ```
 The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches any the patterns in the array.
 
-### The whereAll clause
+### The orWhereAllclause
 
 This clause adds a orWhere constraint, but validating the field value agains all the values if an array of values is provided.
 
 ```
-$orcs = App\Models\Orc::query()->where(['armor', '>', 10])->prWhereAll(['name', 'LIKE', ['%tr%', '%al%']])->get();
+$orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAll(['name', 'LIKE', ['%tr%', '%al%']])->get();
 ```
 The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches all the patterns in the array.
+
