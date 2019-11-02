@@ -369,20 +369,67 @@ Or if you want, it's possible to specify many constraints in the same where clau
 
 ```
 $orcs = App\Models\Orc::query()->where(['name', ['Trall', 'Orgrim']], ['armor', '>', 5])->get();
+
 ```
+### whereNot
+
+This clause adds a negated standard where constraint
+
+```
+$orcs = App\Models\Orc::query()->whereNot(['name', '=', 'Orgrim'])->get();
+```
+The the previous example we search for an orc whose name is not Orgrim. It's also possible to get the same result using the not equals `!=` operator with a standard `where` clause.
+
 ### The whereAny clause
 
 This clause adds a standard where constraint, but validating the field value agains any of the values by default, in case an array of values is provided.
 
 ```
-$orcs = App\Models\Orc::query()->whereAny(['name', '=', ['Trall', 'Orgrim']])->where()->get();
+$orcs = App\Models\Orc::query()->whereAny(['name', '=', ['Trall', 'Orgrim']])->get();
 ```
+The the previous example we are searching for any orc whose name matches any of the patterns in the array.
 
 ### The whereAll clause
 
 This clause adds a standard where constraint, but validating the field value agains all the values by default, in case an array of values is provided.
 
 ```
-$orcs = App\Models\Orc::query()->whereAll(['name', 'LIKE', ['%tr%', '%al%']])->where()->get();
+$orcs = App\Models\Orc::query()->whereAll(['name', 'LIKE', ['%tr%', '%al%']])->get();
 ```
 The the previous example we are searching for any orc whose name matches all the patterns in the array.
+
+### The orWhere clause
+
+This clause adds a standard where clause, but joining it with the previous one using the **OR** operator instead of the default **AND** operator, so both conditions or sets of conditions need to be true.
+
+```
+$orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhere(['strength', '>', 30])->get();
+```
+The the previous example we search for the orcs whose armor has more than 10 points or whose strength has more than 30 points.
+
+### The orWhereNot clause
+
+This clause adds a negated orWhere clause, joining it with the previous one with the **OR** operator instead of the default **AND** operator.
+
+```
+$orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereNot(['strength', '>', 20])->get();
+```
+The the previous example we search for the orcs whose armor has more than 10 points or whose strength does not have more than 20 points.
+
+### The orWhereAny clause
+
+This clause adds a orWhere constraint, validating the field value agains any of the values if an array of values is provided.
+
+```
+$orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAny(['name', '=', ['Trall', 'Orgrim']])->get();
+```
+The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches any the patterns in the array.
+
+### The whereAll clause
+
+This clause adds a orWhere constraint, but validating the field value agains all the values if an array of values is provided.
+
+```
+$orcs = App\Models\Orc::query()->where(['armor', '>', 10])->prWhereAll(['name', 'LIKE', ['%tr%', '%al%']])->get();
+```
+The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches all the patterns in the array.
