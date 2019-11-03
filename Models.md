@@ -730,7 +730,7 @@ The previous query will select all orcs whose surname is Doomhammer or whose arm
 
 ### The whereIn clause
 
-Add a where clause using the `IN` operator to select the rows of a table which have a field which value is in the specified set of values.
+Add a where clause using the `IN` operator to select the rows of a table which have a field which value is in the specified set of values. It accepts these arguments:
 
 * **Field**: The name of the table column to compare.
 * **Values**: The set of values to compare against the field.
@@ -776,3 +776,47 @@ Add a negated where clause using the `IN` operator to select the rows of a table
 $orcs = App\Models\Orc::query()->where('armor', '>', 10)->orWhereNotIn('surname', ['Doomhammer', 'Blackrock'])->get();
 ```
 The previous query will select all orcs whose armor is greater than 10 or whose surname is not Doomhammer or Blackrock. It's also possible to use an array or a set of arrays containing multiple queries.
+
+### The whereLike clause
+
+Add a where clause using the `LIKE` operator to select the rows of a table which have a field which value matches a pattern. It accepts these arguments:
+
+* **Field**: The name of the table column to compare.
+* **Pattern**: The pattern to match.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
+```
+$orcs = App\Models\Orc::query()->whereLike('name', '%al%')->get();
+```
+The previous query will select all orcs whose name contains the `'al'` substring. It's also possible to use an array or a set of arrays containing multiple queries. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->whereLike(['name', '%al%'],['surname', '%al%', 'AND')->get();
+```
+The previous query will select all orcs whose name contains the `'al'` substring and whose surname contains the `'im'` substring.
+
+### The whereNotLike clause
+
+Add a negated where clause using the `LIKE` operator to select the rows of a table which have a field which value matches a pattern. It accepts the same arguments as the whereLike clause. Here is an example:
+```
+$orcs = App\Models\Orc::query()->whereNotLike('name', '%al%')->get();
+```
+The previous query will select all orcs whose name does not contain the `'al'` substring. It's also possible to use an array or a set of arrays containing multiple queries.
+
+### The orWhereLike clause
+
+Add a where clause using the `LIKE` operator to select the rows of a table which have a field which value matches a pattern. The clause will be appended to the previous one using the `'OR'` operator. It accepts the same arguments as the whereLike clause. Here is an example:
+```
+$orcs = App\Models\Orc::query()->where('armor', '>', 10)->orWhereLike ('name', '%al%')->get();
+```
+The previous query will select all orcs whose armor is greater than 10 and whose name contains the `'al'` substring. It's also possible to use an array or a set of arrays containing multiple queries.
+
+### The orWhereNotLike clause
+
+Add a negated where clause using the `LIKE` operator to select the rows of a table which have a field which value matches a pattern. The clause will be appended to the previous one using the `'OR'` operator. It accepts the same arguments as the whereLike clause. Here is an example:
+```
+$orcs = App\Models\Orc::query()->where('armor', '>', 10)->orWhereNotLike ('name', '%al%')->get();
+```
+The previous query will select all orcs whose armor is greater than 10 and whose name does not contain the `'al'` substring. It's also possible to use an array or a set of arrays containing multiple queries.
