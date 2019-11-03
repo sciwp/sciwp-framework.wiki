@@ -334,11 +334,11 @@ There are many constraints and options you can add. You can use them in any orde
 Allows to add a standard where clause, which accepts the next parameters:
 
 * **Column**: The name of the column where you want to check the condition. If no value is specified, the default column will be the primary key of the model.
-* **Operator**: The operator, which accepts any valid SQL comparation operator, like `'='`, `'>'`, `'>='`, `'<'`, `'<='` and more. If no value is specified, the operator `'='` will be used by default.
+* **Operator**: The operator, which accepts any valid SQL comparison operator, like `'='`, `'>'`, `'>='`, `'<'`, `'<='` and more. If no value is specified, the operator `'='` will be used by default.
 * **Value**: The value to compare with the field value. The value is always required.
-* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
-* **Any**: By default, when you specify a set of value in a constraint, the field should match any of the values in the set, using `OR` by default. You can make the field match all values in the set by using `AND`. If this is not specified, `OR` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+* **Many**: By default, when you specify a set of values in a constraint, the field should match any of the values in the set, using `OR` by default. You can make the field match all values in the set by using `AND`. If this is not specified, `OR` will be used by default.
 
 You must specify at least a value, and the rest of the arguments are optional. Here is an example which uses all parameters:
 
@@ -347,19 +347,19 @@ $orcs = App\Models\Orc::query()->where([
   'name', // Apply the constraint to the name filed
   '=', //The condition operator
   ['Trall', 'Orgrim'], // Value or array of values to compare
-  'AND', // Relation with the previous constraints
+  'AND', // Relation with the previous constraints if many are specified
   true, // The condition is not negated
   'OR' // Match any of the specified values
-)->get();
+])->get();
 ```
 
-However you usually will not need to specify all values for the paramteres. The previous clause can be also specified in this way, using the default values for the other parameters:
+If there is just one clause, it can be also specified in this way, using the default values for the other parameters:
 
 ```
 $orcs = App\Models\Orc::query()->where('name', ['Trall', 'Orgrim'])->get();
 ```
 
-You can cancatenate many where clauses by appending them to the returned value of the previous one:
+You can concatenate many where clauses by appending them to the returned value of the previous one:
 
 ```
 $orcs = App\Models\Orc::query()->where('name', ['Trall', 'Orgrim'])->where(['armor', '>', 5])->get();
@@ -373,73 +373,77 @@ $orcs = App\Models\Orc::query()->where(['name', ['Trall', 'Orgrim']], ['armor', 
 ```
 ### The whereNot clause
 
-This clause adds a negated standard where constraint
+This clause adds a negated standard where constraint. It accepts the same parameters as the standard where clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereNot(['name', '=', 'Orgrim'])->get();
 ```
-The the previous example we search for an orc whose name is not Orgrim. It's also possible to get the same result using the not equals `!=` operator with a standard `where` clause.
+The the previous example we search for an orc whose name is not Orgrim. It's also possible to get the same result using the not equals `!=` operator with a standard `where` clause. You can also specify many comma separated constraints.
 
 ### The whereAny clause
 
-This clause adds a standard where constraint, but validating the field value agains any of the values by default, in case an array of values is provided.
+This clause adds a standard where constraint, but validating the field value against any of the values by default, in case an array of values is provided. It accepts the same parameters as the standard where clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereAny(['name', '=', ['Trall', 'Orgrim']])->get();
 ```
-The the previous example we are searching for any orc whose name matches any of the patterns in the array.
+The the previous example we are searching for any orc whose name matches any of the patterns in the array. You can also specify many comma separated constraints.
 
 ### The whereAll clause
 
-This clause adds a standard where constraint, but validating the field value agains all the values by default, in case an array of values is provided.
+This clause adds a standard where constraint, but validating the field value against all the values by default, in case an array of values is provided. It accepts the same parameters as the standard where clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereAll(['name', 'LIKE', ['%tr%', '%al%']])->get();
 ```
-The the previous example we are searching for any orc whose name matches all the patterns in the array.
+The the previous example we are searching for any orc whose name matches all the patterns in the array. You can also specify many comma separated constraints.
 
 ### The orWhere clause
 
-This clause adds a standard where clause, but joining it with the previous one using the **OR** operator instead of the default **AND** operator, so both conditions or sets of conditions need to be true.
+This clause adds a standard where clause, but joining it with the previous one using the **OR** operator instead of the default **AND** operator, so both conditions or sets of conditions need to be true. It accepts the same parameters as the standard where clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhere(['strength', '>', 30])->get();
 ```
-The the previous example we search for the orcs whose armor has more than 10 points or whose strength has more than 30 points.
+The the previous example we search for the orcs whose armor has more than 10 points or whose strength has more than 30 points. You can also specify many comma separated constraints.
 
 ### The orWhereNot clause
 
-This clause adds a negated orWhere clause, joining it with the previous one with the **OR** operator instead of the default **AND** operator.
+This clause adds a negated orWhere clause, joining it with the previous one with the **OR** operator instead of the default **AND** operator. It accepts the same parameters as the standard where clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereNot(['strength', '>', 20])->get();
 ```
-The the previous example we search for the orcs whose armor has more than 10 points or whose strength does not have more than 20 points.
+The the previous example we search for the orcs whose armor has more than 10 points or whose strength does not have more than 20 points. You can also specify many comma separated constraints.
 
 ### The orWhereAny clause
 
-This clause adds a orWhere constraint, validating the field value agains any of the values if an array of values is provided.
+This clause adds a orWhere constraint, validating the field value agains any of the values if an array of values is provided. It accepts the same parameters as the standard where clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAny(['name', '=', ['Trall', 'Orgrim']])->get();
 ```
-The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches any the patterns in the array.
+The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches any the patterns in the array. You can also specify many comma separated constraints.
 
 ### The orWhereAll clause
 
-This clause adds a orWhere constraint, but validating the field value agains all the values if an array of values is provided.
+This clause adds a orWhere constraint, but validating the field value agains all the values if an array of values is provided. It accepts the same parameters as the standard where clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAll(['name', 'LIKE', ['%tr%', '%al%']])->get();
 ```
-The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches all the patterns in the array.
+The the previous example we are searching for any orc whose armor has more than 10 points and whose name matches all the patterns in the array. You can also specify many comma separated constraints.
 
 ### The whereRaw clause
 
-This clause appends a custom raw SQL query to the query. It accepts three argumens:
+This clause appends a custom raw SQL query to the query. It accepts three arguments:
 
 * **Query**: The raw query in SQL format.
-* **Replacement**: If this is set to true, the dangerous characters will be raplaced. This option is set to false by default.
+* **Replacement**: If this is set to true, the dangerous characters will be replaced. This option is set to false by default.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example.
 
 ```
 $orcs = App\Models\Orc::query()->whereRaw("strength < 20")->get();
@@ -448,39 +452,41 @@ The previous query will search for all the orcs whose strength is lower than 20 
 
 ### The whereNotRaw clause
 
-This clause adds a negated whereRaw caluse. It also accepts a second parameter to replace some dangerous characters.
+This clause adds a negated whereRaw caluse. It accepts the same parameters as the whereRaw clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereNotRaw("strength < 20")->get();
 ```
-The previous query will search for all the orcs whose strength is not lower than 20 points.
+The previous query will search for all the orcs whose strength is not lower than 20 points. You can also specify many comma separated queries using the array format.
 
 ### The orWhereRaw clause
 
-This clause appends a custom raw SQL query to the query, appending it to the previous one using the `OR` operator. It also accepts a second parameter to replace some dangerous characters.
+This clause appends a custom raw SQL query to the query, appending it to the previous one using the `OR` operator. It accepts the same parameters as the whereRaw clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereRaw("armor > 10")->orWhereRaw("strength < 20")->get();
 ```
-The previous query will search for all the orcs whose armor is more than 10 points or whose strength is lower than 20 points.
+The previous query will search for all the orcs whose armor is more than 10 points or whose strength is lower than 20 points. You can also specify many comma separated queries using the array format.
 
 ### The orWhereNotRaw clause
 
-This clause adds a negated orWhereRaw caluse, appending it to the previous one using the `OR` operator. It also accepts a second parameter to replace some dangerous characters.
+This clause adds a negated orWhereRaw caluse, appending it to the previous one using the `OR` operator. It accepts the same parameters as the whereRaw clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereRaw("armor > 10")->orWhereNotRaw("strength < 20")->get();
 ```
-The previous query will search for all the orcs whose armor is more than 10 points or whose strength is not lower than 20 points.
+The previous query will search for all the orcs whose armor is more than 10 points or whose strength is not lower than 20 points. You can also specify many comma separated queries using the array format.
 
 ### The whereLt clause
 
-Add a where clause using the less than `<` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
+Add a where clause using the less than `<` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereLt ('armor', 30)->get();
@@ -495,12 +501,14 @@ The previous query will select all orcs whose armor is lower than 30 points and 
 
 ### The whereLte clause
 
-Add a where clause using the less or equals `<=` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
+Add a where clause using the less or equals `<=` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereLte('armor', 30)->get();
@@ -519,8 +527,10 @@ Add a where clause using the greater than `>` operator. It acceps a field and a 
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereGt('armor', 30)->get();
@@ -539,8 +549,10 @@ Add a where clause using the greater or equals `>=` operator. It acceps a field 
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->whereGte('armor', 30)->get();
@@ -559,8 +571,10 @@ Add a where clause using the less than `<` operator, appending it to the previou
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLt ('armor', 30)->get();
@@ -579,8 +593,10 @@ Add a where clause using the less or equals `<=` operator, appending it to the p
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLte('armor', 30)->get();
@@ -599,8 +615,10 @@ Add a where clause using the greater than `>` operator, appending it to the prev
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGt('armor', 30)->get();
@@ -613,15 +631,16 @@ $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGt(['arm
 ```
 The previous query will select all orcs whose whose name is Doomhammer or those orcs whose armor is greater than 30 points and whose strength is bigger than 15 points.
 
-
 ### The orWhereGte clause
 
 Add a where clause using the greater or equals `>=` operator, appending it to the previous one using the `OR` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
-* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGte('armor', 30)->get();
