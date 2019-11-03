@@ -782,7 +782,7 @@ The previous query will select all orcs whose armor is greater than 10 or whose 
 Add a where clause using the `LIKE` operator to select the rows of a table which have a field which value matches a pattern. It accepts these arguments:
 
 * **Field**: The name of the table column to compare.
-* **Pattern**: The pattern to match.
+* **Pattern**: The pattern or set of patterns to match.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 
@@ -790,10 +790,15 @@ Here is an example:
 ```
 $orcs = App\Models\Orc::query()->whereLike('name', '%al%')->get();
 ```
-The previous query will select all orcs whose name contains the `'al'` substring. It's also possible to use an array or a set of arrays containing multiple queries. Here is an example:
+The previous query will select all orcs whose name contains the `'al'` substring. You can also specify many patterns in an array format:
 
 ```
-$orcs = App\Models\Orc::query()->whereLike(['name', '%al%'],['surname', '%al%', 'AND')->get();
+$orcs = App\Models\Orc::query()->whereLike('name', ['%al%','%al%'])->get();
+```
+It's also possible to use an array or a set of arrays containing multiple queries. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->whereLike(['name', '%al%'],['surname', '%im%', 'AND')->get();
 ```
 The previous query will select all orcs whose name contains the `'al'` substring and whose surname contains the `'im'` substring.
 
