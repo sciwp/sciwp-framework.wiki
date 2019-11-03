@@ -482,7 +482,7 @@ The previous query will search for all the orcs whose armor is more than 10 poin
 Add a where clause using the less than `<` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
-* **Value**: The value to compare agains the field.
+* **Value**: The value to compare againts the field.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 
@@ -498,6 +498,15 @@ It's also possible to use an array or a set of arrays containing multiple querie
 $orcs = App\Models\Orc::query()->whereLt(['armor', 30],['strength', 15])->get();
 ```
 The previous query will select all orcs whose armor is lower than 30 points and whose strength is lower than 15 points.
+
+### The whereNotLt clause
+
+Add a negated where clause using the less than `<` operator. It accepts the same arguments as the whereLt constraint. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->whereNotLt ('armor', 30)->get();
+```
+The previous query will select all orcs whose armor is not lower than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
 
 ### The whereLte clause
 
@@ -521,9 +530,18 @@ $orcs = App\Models\Orc::query()->whereLte(['armor', 30],['strength', 15])->get()
 ```
 The previous query will select all orcs whose armor is lower or equal than 30 points and whose strength is lower or equal than 15 points.
 
+### The whereNotLte clause
+
+Add a negated where clause using the  less or equals `<=` operator. It accepts the same arguments as the whereLte constraint. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->whereNotLte('armor', 30)->get();
+```
+The previous query will select all orcs whose armor is not lower or equal than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+
 ### The whereGt clause
 
-Add a where clause using the greater than `>` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
+Add a where clause using the greater than `>` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
@@ -543,9 +561,18 @@ $orcs = App\Models\Orc::query()->whereGt(['armor', 30],['strength', 15])->get();
 ```
 The previous query will select all orcs whose armor is greater than 30 points and whose strength is bigger than 15 points.
 
+### The whereNotGt clause
+
+Add a negated where clause using the greater than `>` operator. It accepts the same arguments as the whereGt constraint. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->whereNotGt('armor', 30)->get();
+```
+The previous query will select all orcs whose armor is not greater than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+
 ### The whereGte clause
 
-Add a where clause using the greater or equals `>=` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
+Add a where clause using the greater or equals `>=` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
@@ -564,6 +591,15 @@ It's also possible to use an array or a set of arrays containing multiple querie
 $orcs = App\Models\Orc::query()->whereGte(['armor', 30],['strength', 15])->get();
 ```
 The previous query will select all orcs whose armor is lower or equal than 30 points and whose strength is lower or equal than 15 points.
+
+### The whereNotGte clause
+
+Add a negated where clause using the greater or equals `>=` operator. It accepts the same arguments as the whereGte constraint. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->whereNotGte('armor', 30)->get();
+```
+The previous query will select all orcs whose armor is not greater or equal than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
 
 ### The orWhereLt clause
 
@@ -587,9 +623,18 @@ $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLt(['arm
 ```
 The previous query will select all orcs whose name is Doomhammer or the orcs whose armor is lower than 30 points and whose strength is lower than 15 points.
 
+### The orWhereNotLt clause
+
+Add a negated where clause using the less than `<` operator, appending it to the previous one using the `OR` operator. It accepts the same arguments as the orWhereLt constraint. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereNotLt ('armor', 30)->get();
+```
+The previous query will select all orcs whose name is Doomhammer or whose armor is not lower than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+
 ### The orWhereLte clause
 
-Add a where clause using the less or equals `<=` operator, appending it to the previous one using the `OR` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
+Add a where clause using the less or equals `<=` operator, appending it to the previous one using the `OR` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
@@ -609,9 +654,18 @@ $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLte(['ar
 ```
 The previous query will select all orcs whose name is Doomhammer or those orcs whose armor is lower or equal than 30 points and whose strength is lower or equal than 15 points.
 
+### The orWhereNotLte clause
+
+Add a negated where clause using the less or equals `<=` operator, appending it to the previous one using the `OR` operator. It accepts the same arguments as the orWhereLte constraint. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereNotLte('armor', 30)->get();
+```
+The previous query will select all orcs whose name is Doomhammer or whose armor is not lower or equal than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+
 ### The orWhereGt clause
 
-Add a where clause using the greater than `>` operator, appending it to the previous one using the `OR` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
+Add a where clause using the greater than `>` operator, appending it to the previous one using the `OR` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
@@ -631,9 +685,21 @@ $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGt(['arm
 ```
 The previous query will select all orcs whose whose name is Doomhammer or those orcs whose armor is greater than 30 points and whose strength is bigger than 15 points.
 
+
+
+
+### The orWhereNotGt clause
+
+Add a negated where clause using the greater than `>` operator, appending it to the previous one using the `OR` operator.  It accepts the same arguments as the orWhereGt constraint. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereNotGt('armor', 30)->get();
+```
+The previous query will select all orcs whose name is Doomhammer or whose armor is not greater than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+
 ### The orWhereGte clause
 
-Add a where clause using the greater or equals `>=` operator, appending it to the previous one using the `OR` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
+Add a where clause using the greater or equals `>=` operator, appending it to the previous one using the `OR` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
 * **Value**: The value to compare agains the field.
@@ -652,4 +718,16 @@ It's also possible to use an array or a set of arrays containing multiple querie
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGte(['armor', 30],['strength', 15])->get();
 ```
 The previous query will select all orcs whose name is Doomhammer or those orcs whose armor is lower or equal than 30 points and whose strength is lower or equal than 15 points.
+
+
+
+### The orWhereNotGte clause
+
+Add a where clause using the greater or equals `>=` operator, appending it to the previous one using the `OR` operator.It accepts the same arguments as the orWhereGte constraint. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereNotGte('armor', 30)->get();
+```
+The previous query will select all orcs whose name is Doomhammer or whose armor is not greater or equal than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+
 
