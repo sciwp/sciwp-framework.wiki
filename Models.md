@@ -418,7 +418,7 @@ The the previous example we search for the orcs whose armor has more than 10 poi
 
 ### The orWhereAny clause
 
-This clause adds a orWhere constraint, validating the field value agains any of the values if an array of values is provided. It accepts the same parameters as the standard where clause. Here is an example:
+This clause adds a orWhere constraint, validating the field value against any of the values if an array of values is provided. It accepts the same parameters as the standard where clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAny(['name', '=', ['Trall', 'Orgrim']])->get();
@@ -427,7 +427,7 @@ The the previous example we are searching for any orc whose armor has more than 
 
 ### The orWhereAll clause
 
-This clause adds a orWhere constraint, but validating the field value agains all the values if an array of values is provided. It accepts the same parameters as the standard where clause. Here is an example:
+This clause adds a orWhere constraint, but validating the field value against all the values if an array of values is provided. It accepts the same parameters as the standard where clause. Here is an example:
 
 ```
 $orcs = App\Models\Orc::query()->where(['armor', '>', 10])->orWhereAll(['name', 'LIKE', ['%tr%', '%al%']])->get();
@@ -513,7 +513,7 @@ The previous query will select all orcs whose armor is not lower than 30 points.
 Add a where clause using the less or equals `<=` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
-* **Value**: The value to compare agains the field.
+* **Value**: The value to compare against the field.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 
@@ -544,7 +544,7 @@ The previous query will select all orcs whose armor is not lower or equal than 3
 Add a where clause using the greater than `>` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
-* **Value**: The value to compare agains the field.
+* **Value**: The value to compare against the field.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 
@@ -575,7 +575,7 @@ The previous query will select all orcs whose armor is not greater than 30 point
 Add a where clause using the greater or equals `>=` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
-* **Value**: The value to compare agains the field.
+* **Value**: The value to compare against the field.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 
@@ -606,7 +606,7 @@ The previous query will select all orcs whose armor is not greater or equal than
 Add a where clause using the less than `<` operator, appending it to the previous one using the `OR` operator. It acceps a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
-* **Value**: The value to compare agains the field.
+* **Value**: The value to compare against the field.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 
@@ -615,13 +615,13 @@ Here is an example:
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLt ('armor', 30)->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or whose armor is lower than 30 points.
+The previous query will select all orcs whose surname is Doomhammer or whose armor is lower than 30 points.
 
 It's also possible to use an array or a set of arrays containing multiple queries.
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLt(['armor', 30],['strength', 15])->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or the orcs whose armor is lower than 30 points and whose strength is lower than 15 points.
+The previous query will select all orcs whose surname is Doomhammer or the orcs whose armor is lower than 30 points and whose strength is lower than 15 points.
 
 ### The orWhereNotLt clause
 
@@ -630,14 +630,14 @@ Add a negated where clause using the less than `<` operator, appending it to the
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereNotLt ('armor', 30)->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or whose armor is not lower than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+The previous query will select all orcs whose surname is Doomhammer or whose armor is not lower than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
 
 ### The orWhereLte clause
 
 Add a where clause using the less or equals `<=` operator, appending it to the previous one using the `OR` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
-* **Value**: The value to compare agains the field.
+* **Value**: The value to compare against the field.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 
@@ -646,13 +646,13 @@ Here is an example:
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLte('armor', 30)->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or whose armor is lower or equal than 30 points.
+The previous query will select all orcs whose surname is Doomhammer or whose armor is lower or equal than 30 points.
 
 It's also possible to use an array or a set of arrays containing multiple queries.
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereLte(['armor', 30],['strength', 15])->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or those orcs whose armor is lower or equal than 30 points and whose strength is lower or equal than 15 points.
+The previous query will select all orcs whose surname is Doomhammer or those orcs whose armor is lower or equal than 30 points and whose strength is lower or equal than 15 points.
 
 ### The orWhereNotLte clause
 
@@ -661,14 +661,14 @@ Add a negated where clause using the less or equals `<=` operator, appending it 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereNotLte('armor', 30)->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or whose armor is not lower or equal than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+The previous query will select all orcs whose surname is Doomhammer or whose armor is not lower or equal than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
 
 ### The orWhereGt clause
 
 Add a where clause using the greater than `>` operator, appending it to the previous one using the `OR` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
-* **Value**: The value to compare agains the field.
+* **Value**: The value to compare against the field.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 
@@ -677,13 +677,13 @@ Here is an example:
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGt('armor', 30)->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or whose armor is greater than 30 points.
+The previous query will select all orcs whose surname is Doomhammer or whose armor is greater than 30 points.
 
 It's also possible to use an array or a set of arrays containing multiple queries.
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGt(['armor', 30],['strength', 15])->get();
 ```
-The previous query will select all orcs whose whose name is Doomhammer or those orcs whose armor is greater than 30 points and whose strength is bigger than 15 points.
+The previous query will select all orcs whose whose surname is Doomhammer or those orcs whose armor is greater than 30 points and whose strength is bigger than 15 points.
 
 
 
@@ -695,14 +695,14 @@ Add a negated where clause using the greater than `>` operator, appending it to 
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereNotGt('armor', 30)->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or whose armor is not greater than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+The previous query will select all orcs whose surname is Doomhammer or whose armor is not greater than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
 
 ### The orWhereGte clause
 
 Add a where clause using the greater or equals `>=` operator, appending it to the previous one using the `OR` operator. It accepts a field and a value as main arguments. Here is the full list of arguments.
 
 * **Field**: The name of the table column to compare.
-* **Value**: The value to compare agains the field.
+* **Value**: The value to compare against the field.
 * **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
 * **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
 
@@ -711,15 +711,13 @@ Here is an example:
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGte('armor', 30)->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or whose armor is greater or equal than 30 points.
+The previous query will select all orcs whose surname is Doomhammer or whose armor is greater or equal than 30 points.
 
 It's also possible to use an array or a set of arrays containing multiple queries.
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereGte(['armor', 30],['strength', 15])->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or those orcs whose armor is lower or equal than 30 points and whose strength is lower or equal than 15 points.
-
-
+The previous query will select all orcs whose surname is Doomhammer or those orcs whose armor is lower or equal than 30 points and whose strength is lower or equal than 15 points.
 
 ### The orWhereNotGte clause
 
@@ -728,6 +726,53 @@ Add a where clause using the greater or equals `>=` operator, appending it to th
 ```
 $orcs = App\Models\Orc::query()->where('surname', 'Doomhammer')->orWhereNotGte('armor', 30)->get();
 ```
-The previous query will select all orcs whose name is Doomhammer or whose armor is not greater or equal than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
+The previous query will select all orcs whose surname is Doomhammer or whose armor is not greater or equal than 30 points. It's also possible to use an array or a set of arrays containing multiple queries.
 
+### The whereIn clause
 
+Add a where clause using the `IN` operator to select the rows of a table which have a field which value is in the specified set of values.
+
+* **Field**: The name of the table column to compare.
+* **Values**: The set of values to compare against the field.
+* **Append**: If the condition should be appended to the previous one with an `AND` or an `OR`. If no value is specified, `AND` will be used by default.
+* **Boolean**: It's used to negate the current constraint, getting the opposite condition. Use `true` to validate the current statement and `false` to negate it.
+
+Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->whereIn('surname', ['Doomhammer', 'Blackrock'])->get();
+```
+The previous query will select all orcs whose surname is Doomhammer or Blackrock. It's also possible to use an array or a set of arrays containing multiple queries.
+```
+$orcs = App\Models\Orc::query()->whereIn(['surname', ['Doomhammer', 'Blackrock']],['name', ['Orgrim', 'Thrall'], 'AND'])->get();
+```
+The previous query will select all orcs whose surname is Doomhammer or Blackrock and whose name is Orgrim or Thrall.
+
+### The whereNotIn clause
+
+Add a negated where clause using the `IN` operator to select the rows of a table which have a field which value is in the specified set of values. It uses the same operator as the whereIn clause. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->whereNotIn('surname', ['Doomhammer', 'Blackrock'])->get();
+```
+The previous query will select all orcs whose surname is not Doomhammer or Blackrock. It's also possible to use an array or a set of arrays containing multiple queries.
+
+### The orWhereIn clause
+
+Add a where clause using the `IN` operator to select the rows of a table which have a field which value is in the specified set of values. The constraint will be appended to the previous one using the `OR` operator. It uses the same operator as the whereIn clause.
+
+Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->where('armor', '>', 10)->orWhereIn ('surname', ['Doomhammer', 'Blackrock'])->get();
+```
+The previous query will select all orcs whose armor is greater than 10 or whose surname is Doomhammer or Blackrock. It's also possible to use an array or a set of arrays containing multiple queries.
+
+### The whereNotIn clause
+
+Add a negated where clause using the `IN` operator to select the rows of a table which have a field which value is in the specified set of values. The constraint will be appended to the previous one using the `OR` operator. It uses the same operator as the whereIn clause. Here is an example:
+
+```
+$orcs = App\Models\Orc::query()->where('armor', '>', 10)->orWhereNotIn('surname', ['Doomhammer', 'Blackrock'])->get();
+```
+The previous query will select all orcs whose armor is greater than 10 or whose surname is not Doomhammer or Blackrock. It's also possible to use an array or a set of arrays containing multiple queries.
