@@ -768,7 +768,7 @@ $orcs = App\Models\Orc::query()->where('armor', '>', 10)->orWhereIn ('surname', 
 ```
 The previous query will select all orcs whose armor is greater than 10 or whose surname is Doomhammer or Blackrock. It's also possible to use an array or a set of arrays containing multiple queries.
 
-### The whereNotIn clause
+### The orWhereNotIn clause
 
 Add a negated where clause using the `IN` operator to select the rows of a table which have a field which value is in the specified set of values. The constraint will be appended to the previous one using the `OR` operator. It uses the same operator as the whereIn clause. Here is an example:
 
