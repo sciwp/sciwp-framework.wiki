@@ -87,6 +87,16 @@ $wormvc = Wormvc::instance();
 $wormvc->TemplateManager()->add('template_id', $template);
 ```
 
+### Create and add a template to the template manager using the add static method
+
+Finally, it´s also possible to create a template and add it to the template manger using the `add` method of the **Template** class. here is an example:
+
+```
+use \Wormvc\Wormvc\Template;
+
+Template::add('template_id', 'plugin_id', 'templates/template_file.php', 'Great template', ['post', 'article'], 'my_plugin_files/templates/template_file.php');
+```
+
 ## Define templates using the Template Manager
 
 Another option to define templates consists in using the `template` or the `templates` functions of the **template manager**. These templates allow to create templates and add them to the template manager using just one function.
