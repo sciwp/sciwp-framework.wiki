@@ -6,7 +6,8 @@ It´s possible to select a template files when a new page or a new post is creat
 
 The templates defined in the the plugins config file must be defined under the `templates` key. Here is an example:
 
-`    'templates' => [
+```
+    'templates' => [
         'template_id_1' => [
           'path' => 'relative/plugin/route/to/template_1.php',
           'name' => 'Template 1 name',
@@ -20,18 +21,19 @@ The templates defined in the the plugins config file must be defined under the `
           'post_types' => ['gallery', 'news'],
         ],
     ],
-`
+```
 When defining a template, only the id and the template plugin file route are required. If no name is provided, the template id will be used instead:
 
-`    'templates' => [
-        'template_id_1' => [
-          'path' => 'relative/plugin/route/to/template_1.php',
-          'name' => 'Template 1 name',
-          'theme_path' => 'relative/theme/route/to/template_1.php',
-          'post_types' => ['post'],
-        ],
-    ],
-`
+```
+'templates' => [
+  'template_id_1' => [
+     'path' => 'relative/plugin/route/to/template_1.php',
+     'name' => 'Template 1 name',
+     'theme_path' => 'relative/theme/route/to/template_1.php',
+     'post_types' => ['post'],
+  ],
+],
+```
 ## Define templates using the Template class
 
 This is another way to define templates. You can create a new instance of a a template and then add it manually to the **template manager**. Let´s see first how to create a new template.
