@@ -4,7 +4,7 @@ Routes can can answer to one or many REST methods. You can create an API with di
 
 ## Defining Routes
 
-To create a new route you need to use the route manager, which is also called router. Here is an example of how to create a route:
+To create a new route you need to use the route manager, which is also called router. Here is an example of how to create a route using the route method, which will create a new route and register it into the **route manager**:
 
 ```
 use Wormvc\Wormvc;
@@ -13,6 +13,18 @@ $wormvc = Wormvc::instance();
 $wormvc->routeManager()->route('get', '/blog/{permalink|[a-z]{20}}', 'Wormvc\App\Controller\Blog@view');
 ```
 You can create a new route using the **route** method of the **Template Manager**. The first parameter is the request method, the second parameter is the route and the third parameter is the action to execute, which can be a method, a function or a file.
+
+There ware more ways of creating routes. You can create a new instance of the **Route** class and then register it into the **Route Manager**:
+
+```
+use Wormvc\Wormvc;
+use Wormvc\Wormvc\Route;
+
+$wormvc = Wormvc::instance();
+
+$new_route = new Route('get', '/blog/{permalink|[a-z]{20}}', 'Wormvc\App\Controller\Blog@view');
+$wormvc->routeManager()->registerRoute($new_route);
+```
 
 ### Request methods
 
