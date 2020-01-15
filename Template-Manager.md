@@ -78,13 +78,13 @@ After creating a new template, it should be added to the template manager so Wor
 $template->add('template_id');
 ```
 
-Instead of adding the template to the Template Manager using the `add` function of the **Template** class, it's also possible to use the `add` function **template manager** instead:
+Instead of adding the template to the Template Manager using the `add` function of the **Template** class, it's also possible to use the `add` function of the **template manager** instead:
 
 ```
 use Wormvc\Wormvc;
 
 $wormvc = Wormvc::instance();
-$wormvc->TemplateManager()->add('template_id', $template);
+$wormvc->templateManager()->add('template_id', $template);
 ```
 
 ### Create and add a template to the template manager using the add static method
