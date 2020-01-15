@@ -33,14 +33,27 @@ When creating a route, the first parameter indicates the request method, which c
 For example, if you want to specify a delete method which will be in charge of deleting posts, the route might be the next one:
 
 ```
-$wormvc->routeManager()->route('delete', '/blog/{permalink|[a-z]{20}}', 'Wormvc\App\Controller\Blog@delete');
+$routeManager->route('delete', '/blog/{permalink|[a-z]{20}}', 'Wormvc\App\Controller\Blog@delete');
 ```
 
 ### Route expression
 
-When creating a route using the route method of the route manager, you must specify the matching route using the seconds parameter. You can specify static routes like the next one, which is supposed to provide the same result when accessing the the URL:
+When creating a route using the route method of the route manager, you must specify the matching route using the second parameter. You can specify static routes like the next one, which is supposed to provide the same result when accessing the the URL:
 
 ```
-$wormvc->routeManager()->route('get', '/a-simple-route', 'Wormvc\App\Controller\Simple@show');
+$routeManager->route('get', '/a-simple-route', 'Wormvc\App\Controller\Simple@show');
 ```
-You can also specify dynamic parameter between braces
+In the previous example, the route will answer to the get request _/a-simple-route_.
+
+You can also specify dynamic parameter or variable between braces. 
+```
+$routeManager->route('get', '/cars/{model}', 'Wormvc\App\Controller\Cars@view');
+```
+
+To give an example, the previous example will answer to the get request _/cars/seat_, _/cars/ford_ and _/cars/any-model_.
+
+It's also possible to set some conditions for the specified parameters in the route definitions using a regular expression. For example, you might want to limit the format of the model name to the letters which go from a to z and also limit the model length to 10 characters. To do so, you would write the regular expression after the variable name, separated with a vertical bar:
+
+```
+$routeManager->route('get', '/cars/{model|[a-z]{10}', 'Wormvc\App\Controller\Cars@view');
+```
