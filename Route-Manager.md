@@ -57,3 +57,15 @@ It's also possible to set some conditions for the specified parameters in the ro
 ```
 $routeManager->route('get', '/cars/{model|[a-z]{10}', 'Wormvc\App\Controller\Cars@view');
 ```
+
+You can also specify the conditions for the parameters in a where clause:
+```
+$routeManager->route('get', '/cars/{make}', 'Wormvc\App\Controller\Cars@view')->where('make', '[a-z]{10}');
+```
+### Actions
+
+The action is the third parameter you need to define a route, and is the function or method which will be executed. You can specify a function, a method or a file:
+
+####
+
+
