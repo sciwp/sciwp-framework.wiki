@@ -81,6 +81,24 @@ $routeManager->route('get', '/cars/{make}/{model}', 'Wormvc\App\Controller\Cars@
 The action is the third parameter you need to define a route, and is the function or method which will be executed. You can specify a function, a method or a file:
 
 If you want the route to use a function, you can add in in this way:
+```
+$routeManager->route('get', '/cars/{make}/{model}', function($make, $model) {
+    echo('Make: ' . $make . ' | Model: ' . $model);
+});
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ```
 $routeManager->route('get', '/cars/{make}/{model}', 'Wormvc\App\Controller\Cars@view')->where('make', '[a-z]{10}')->where('model', '[a-z0-9]{10}');
