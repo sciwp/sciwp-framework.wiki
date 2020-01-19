@@ -52,20 +52,37 @@ $routeManager->route('get', '/cars/{model}', 'Wormvc\App\Controller\Cars@view');
 
 To give an example, the previous example will answer to the get request _/cars/seat_, _/cars/ford_ and _/cars/any-model_.
 
+To make a parameter optional, just append a question mark after it:
+
+```
+$routeManager->route('get', '/cars/{model?}', 'Wormvc\App\Controller\Cars@view');
+```
+Now the route will answer to the requests _/cars_ and _/cars/any-car_.
+
 It's also possible to set some conditions for the specified parameters in the route definitions using a regular expression. For example, you might want to limit the format of the model name to the letters which go from a to z and also limit the model length to 10 characters. To do so, you would write the regular expression after the variable name, separated with a vertical bar:
 
 ```
 $routeManager->route('get', '/cars/{model|[a-z]{10}', 'Wormvc\App\Controller\Cars@view');
 ```
 
-You can also specify the conditions for the parameters in a where clause:
+Another way to define parameter requirements is to use a where clause after the route definition, so the previous example is equivalent to this one:
 ```
 $routeManager->route('get', '/cars/{make}', 'Wormvc\App\Controller\Cars@view')->where('make', '[a-z]{10}');
 ```
+
+You also specify additional where clauses:
+
+```
+$routeManager->route('get', '/cars/{make}/{model}', 'Wormvc\App\Controller\Cars@view')->where('make', '[a-z]{10}')->where('model', '[a-z0-9]{10}');
+```
+
 ### Actions
 
 The action is the third parameter you need to define a route, and is the function or method which will be executed. You can specify a function, a method or a file:
 
-####
+If you want the route to use a function, you can add in in this way:
 
+```
+$routeManager->route('get', '/cars/{make}/{model}', 'Wormvc\App\Controller\Cars@view')->where('make', '[a-z]{10}')->where('model', '[a-z0-9]{10}');
+```
 
