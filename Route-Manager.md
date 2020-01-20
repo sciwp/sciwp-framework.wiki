@@ -83,13 +83,17 @@ The action is the third parameter you need to define a route, and is the functio
 If you want the route to use a function, you can add in in this way:
 ```
 $routeManager->route('get', '/cars/{make}/{model}', function($make, $model) {
-    echo('Make: ' . $make . ' | Model: ' . $model);
+  echo('Make: ' . $make . ' | Model: ' . $model);
 });
 ```
+The parameters of the function are optional, as you will also be able to get the parameters from the request.
 
+You can also specify a method of a class formatted as _class@method_. You can use the request object to get the parameters or specify them in the definition of the class method.
 
+```
 
-
+$routeManager->route('get', '/cars/{make}/{model}', 'App\Controller\Car@showCar');
+```
 
 
 
