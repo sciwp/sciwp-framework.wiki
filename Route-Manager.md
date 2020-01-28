@@ -91,20 +91,23 @@ The parameters of the function are optional, as you will also be able to get the
 You can also specify a method of a class formatted as _class@method_. You can use the request object to get the parameters or specify them in the definition of the class method.
 
 ```
-
 $routeManager->route('get', '/cars/{make}/{model}', 'App\Controller\Car@showCar');
 ```
 
+In the previous example, a a new instance of the class Car will be created when a user access the matching route, and the showCar method will be called. An new instance of the specified class will always be created unless the singleton pattern or the included Singleton trait is used. If you call a static method using the _class@method_ action format, a the new instance will also be created.
 
-
-
-
-
-
-
-
+If you just want to execute a static method of a class without creating a new instance, you can define the action using the _class::method_ format. Here is an example:
 
 ```
-$routeManager->route('get', '/cars/{make}/{model}', 'Wormvc\App\Controller\Cars@view')->where('make', '[a-z]{10}')->where('model', '[a-z0-9]{10}');
+$routeManager->route('get', '/cars/{make}/{model}', 'App\Controller\Car@showCarStaticMethod');
 ```
 
+Please note that the actions defined with the _class::method_ actions just work when referencing a static method.
+
+it's also possible to use use a file as an action. When a user access the matching route, the the specified file will be include. You must specify the full path of the file. Here is an example:
+
+```
+$routeManager->route('get', '/cars/{make}/{model}', $plugin->getDir().'/app/files/actionFile.php');
+```
+
+And this has covered all aspects related to the Route Manager.
